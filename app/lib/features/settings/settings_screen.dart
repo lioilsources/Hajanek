@@ -165,7 +165,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),
             child: Text(
-              ref.watch(voiceCloningProvider) ? S.settingsPrivacyCloning : S.settingsPrivacy,
+              ref.watch(voiceCloningProvider) || ref.watch(voiceApiProvider) != null
+                  ? S.settingsPrivacyCloning
+                  : S.settingsPrivacy,
               style: const TextStyle(color: Night.textDim),
             ),
           ),

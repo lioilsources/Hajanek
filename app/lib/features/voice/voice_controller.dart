@@ -130,6 +130,11 @@ List<LocalVoice> mergeHouseholdVoices(List<LocalVoice> local, List<RemoteVoice> 
   ];
 }
 
+/// A render was asked for, or every sentence is already on the server. Only
+/// sentences shared with other tales (intro, refrain) don't count, so a tale
+/// nobody rendered doesn't keep the voice from being complete.
+bool isRendered(RenderManifest m) => m.status != 'none' || (m.total > 0 && m.done >= m.total);
+
 /// (downloaded, planned) sentences over all manifests.
 (int, int) clipProgress(Iterable<RenderManifest> manifests, Set<String> localKeys) {
   var done = 0;
@@ -167,7 +172,14 @@ final initialVoicesProvider = Provider<List<LocalVoice>>((ref) => const []);
 const voiceCloningEnabled = bool.fromEnvironment('VOICE_CLONING');
 final voiceCloningProvider = Provider<bool>((ref) => voiceCloningEnabled);
 
-/// Null in tests unless a mock is injected, and when cloning is off.
+/// Whether the app talks to hajanek-api: with cloning on, or when the phone
+/// already holds a parent voice (recorded in the beta, or shared by pairing)
+/// — that voice keeps getting the clips of new tales even in a store build
+/// with cloning off. Recording and pairing stay hidden there.
+bool voiceSyncEnabled({required bool cloning, required List<LocalVoice> voices}) =>
+    cloning || voices.isNotEmpty;
+
+/// Null in tests unless a mock is injected, and when [voiceSyncEnabled] is false.
 final voiceApiProvider = Provider<VoiceApi?>((ref) => null);
 
 /// Whether the phone has a voice for the current language: true / false
@@ -200,11 +212,13 @@ class VoiceController extends Notifier<VoiceState> {
 
   bool get _settled => !_tv && state.voices.every((v) => v.complete || v.status == VoiceStatus.failed);
 
-  /// Polls while some voice is still being prepared or downloaded.
+  /// One refresh now (a settled voice may still lack clips of tales added to
+  /// the catalog since), then polls while some voice is still being prepared
+  /// or downloaded.
   void startPolling() {
     if (_poll != null || _api == null) return;
-    if (_settled) return;
     unawaited(refresh());
+    if (_settled) return;
     _poll = Timer.periodic(pollEvery, (_) {
       if (_settled) {
         _poll?.cancel();
@@ -258,13 +272,22 @@ class VoiceController extends Notifier<VoiceState> {
     final api = _api;
     if (api == null) return;
     String? message;
-    // Never registered (no recording, no pairing): nothing on the server.
-    if (!await api.hasDevice()) return;
     try {
+      // Never registered (no recording, no pairing): nothing on the server.
+      if (!await api.hasDevice()) {
+        // Voices remembered without a device token (lost keychain item):
+        // the server can't be asked, say so instead of looking done.
+        if (state.voices.isNotEmpty && ref.mounted) state = state.copyWith(message: () => msgServer);
+        return;
+      }
       _mergeHousehold(await api.listVoices());
     } on VoiceApiException catch (e) {
       debugPrint('$e');
       if (ref.mounted) state = state.copyWith(message: () => e.message);
+      return;
+    } on Object catch (e, st) {
+      debugPrint('voice refresh: $e\n$st');
+      if (ref.mounted) state = state.copyWith(message: () => msgServer);
       return;
     }
     if (!ref.mounted) return;
@@ -276,6 +299,12 @@ class VoiceController extends Notifier<VoiceState> {
       } on VoiceApiException catch (e) {
         debugPrint('$e');
         message = e.message;
+        break;
+      } on Object catch (e, st) {
+        // Anything else (a bad manifest, a file error) used to end the pass
+        // silently and leave the old "ready" on screen.
+        debugPrint('voice refresh ${v.id}: $e\n$st');
+        message = msgServer;
         break;
       }
       if (!ref.mounted) return;
@@ -297,15 +326,17 @@ class VoiceController extends Notifier<VoiceState> {
     final catalog = ref.read(catalogProvider).catalog;
     final requested = {...cur.requested};
     final manifests = <RenderManifest>[];
-    for (final tale in catalog.tales.where((t) => t.free)) {
+    // Renders are requested for the free tales; the clips of other tales are
+    // taken once the server rendered them (e.g. by an admin job).
+    for (final tale in catalog.tales) {
       final script = tale.script();
-      if (requested[tale.id] != script.sha256) {
+      if (tale.free && requested[tale.id] != script.sha256) {
         await api.requestRender(v.id, tale.id, script.lengthMin);
         requested[tale.id] = script.sha256;
         cur = _update(v.id, (x) => x.copyWith(requested: {...requested}));
       }
       final m = await api.manifest(v.id, tale.id, script.lengthMin);
-      if (m != null) manifests.add(m);
+      if (m != null && (tale.free || isRendered(m))) manifests.add(m);
     }
 
     final root = ref.read(voicesDirProvider);

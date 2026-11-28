@@ -72,6 +72,7 @@ Future<void> main() async {
   );
   final snapshot = await repo.init(taleLang);
   final voicesDir = '$supportDir/voices';
+  final parentVoices = LocalVoice.decodeList(values[parentVoicesKey]);
 
   // Category playback: ambient and speech (system TTS too) keep going with
   // the screen locked; UIBackgroundModes=audio is set in Info.plist.
@@ -110,8 +111,9 @@ Future<void> main() async {
       systemTtsProvider.overrideWithValue(SystemTtsSource(lang: taleLang)),
       clipOutputProvider.overrideWithValue(JustAudioClipOutput()),
       voicesDirProvider.overrideWithValue(voicesDir),
-      initialVoicesProvider.overrideWithValue(LocalVoice.decodeList(values[parentVoicesKey])),
-      if (voiceCloningEnabled) voiceApiProvider.overrideWithValue(VoiceApi(tokens: SecureTokenStore())),
+      initialVoicesProvider.overrideWithValue(parentVoices),
+      if (voiceSyncEnabled(cloning: voiceCloningEnabled, voices: parentVoices))
+        voiceApiProvider.overrideWithValue(VoiceApi(tokens: SecureTokenStore())),
     ],
     child: const HajanekApp(),
   ));
