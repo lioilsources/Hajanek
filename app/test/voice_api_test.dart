@@ -29,6 +29,14 @@ class FakeApi {
   /// Bytes the manifest claims (to simulate a truncated download).
   final claimed = <String, int>{};
 
+  /// Manifest of the paid tale (snehurka): null = 404; `status`, keys it
+  /// lists and `total`. [brokenManifest] = a body the app can't parse.
+  ({String status, List<String> keys, int total})? snehurka;
+  var brokenManifest = false;
+
+  /// Clips only the paid tale has (budulinek's manifest lists [clips]).
+  final paidClips = <String, List<int>>{};
+
   /// v1 exists on the server (uploaded, not deleted).
   var hasV1 = false;
 
@@ -114,6 +122,20 @@ class FakeApi {
     }
     final m = RegExp(r'^/v1/voices/v1/renders/([\w-]+)/10$').firstMatch(path);
     if (req.method == 'GET' && m != null) {
+      if (brokenManifest) return json({'status': 'done', 'clips': 'not a map'});
+      final s = snehurka;
+      if (m.group(1) == 'snehurka' && s != null) {
+        return json({
+          'status': s.status,
+          'script_sha256': 'x' * 64,
+          'done': s.keys.length,
+          'total': s.total,
+          'clips': {
+            for (final k in s.keys)
+              k: {'url': '/v1/clips/v1/$k.m4a', 'duration_s': 1.5, 'bytes': (clips[k] ?? paidClips[k])!.length},
+          },
+        });
+      }
       if (m.group(1) != 'budulinek') return json({'error': 'none'}, 404);
       return json({
         'status': 'running',
@@ -132,7 +154,7 @@ class FakeApi {
     }
     final c = RegExp(r'^/v1/clips/v1/(\w+)\.m4a$').firstMatch(path);
     if (req.method == 'GET' && c != null) {
-      res.add(clips[c.group(1)]!);
+      res.add((clips[c.group(1)] ?? paidClips[c.group(1)])!);
       await res.close();
       return;
     }
@@ -283,6 +305,71 @@ void main() {
     expect(c.read(voiceProvider).voices, isEmpty);
     expect(Directory('${tmp.path}/v1').existsSync(), isFalse);
     expect(c.read(settingsProvider).voiceId, 'system');
+  });
+
+  ProviderContainer readyVoice(List<LocalVoice> stored) {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final c = ProviderContainer(overrides: [
+      databaseProvider.overrideWithValue(db),
+      initialCatalogProvider.overrideWithValue(CatalogSnapshot(
+        catalog: miniCatalog(),
+        local: const LocalContent(bundled: {}, blobs: {}, blobDir: '/'),
+      )),
+      voiceApiProvider.overrideWithValue(api(MemoryTokenStore()..token = 'tok-1')),
+      voicesDirProvider.overrideWithValue(tmp.path),
+      initialVoicesProvider.overrideWithValue(stored),
+    ]);
+    addTearDown(c.dispose);
+    fake
+      ..hasV1 = true
+      ..voiceStatus = 'ready';
+    return c;
+  }
+
+  const jana = LocalVoice(id: 'v1', name: 'Jana', status: VoiceStatus.ready, done: 5, total: 5);
+
+  test('a paid tale is downloaded once fully rendered, never on shared sentences alone', () async {
+    fake.clips.addAll({'k1': [1], 'k2': [2]});
+    fake.paidClips.addAll({'s1': [3], 's2': [4]});
+    final c = readyVoice(const [jana]);
+    final ctrl = c.read(voiceProvider.notifier);
+
+    // Only an intro sentence shared with budulinek, nobody asked: ignored.
+    fake.snehurka = (status: 'none', keys: ['k1'], total: 3);
+    await ctrl.refresh();
+    expect(fake.renders, ['budulinek/10']); // paid tales are never requested
+    var v = c.read(voiceProvider).voices.single;
+    expect((v.done, v.total), (2, 3)); // budulinek only
+
+    // An admin rendered it: every sentence comes down.
+    fake.snehurka = (status: 'none', keys: ['k1', 's1', 's2'], total: 3);
+    await ctrl.refresh();
+    expect(File('${tmp.path}/v1/s2.m4a').readAsBytesSync(), [4]);
+    v = c.read(voiceProvider).voices.single;
+    expect((v.done, v.total), (5, 6)); // k1 is shared: one file, counted in both tales
+  });
+
+  test('startPolling refreshes a voice that looks complete (catalog may have grown)', () async {
+    fake.clips['k1'] = [1];
+    final c = readyVoice(const [jana]);
+    c.read(voiceProvider.notifier).startPolling();
+    await c.read(voiceProvider.notifier).refresh();
+    expect(fake.renders, ['budulinek/10']);
+    expect(File('${tmp.path}/v1/k1.m4a').existsSync(), isTrue);
+  });
+
+  test('a failure outside the API says so instead of leaving the old "ready"', () async {
+    final c = readyVoice(const [jana]);
+    fake.brokenManifest = true;
+    await c.read(voiceProvider.notifier).refresh();
+    expect(c.read(voiceProvider).message, msgServer);
+  });
+
+  test('voice sync: on with cloning, or with a voice already on the phone', () {
+    expect(voiceSyncEnabled(cloning: false, voices: const []), isFalse);
+    expect(voiceSyncEnabled(cloning: true, voices: const []), isTrue);
+    expect(voiceSyncEnabled(cloning: false, voices: const [jana]), isTrue);
   });
 
   test('pairing: TV gets a code and sees the claim; a wrong code is 404', () async {
