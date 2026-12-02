@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -404,6 +405,39 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pairClose => 'Fatto';
+
+  @override
+  String get pairPhone => 'Collega un altro telefono';
+
+  @override
+  String get pairPhoneSub =>
+      'Così la tua voce leggerà le fiabe anche sull’altro telefono';
+
+  @override
+  String get pairPhoneHelp =>
+      'Sull’altro telefono apri Hajánek → Voce → Ricevi una voce da un telefono. Comparirà un codice di sei cifre.';
+
+  @override
+  String get pairPhoneCode => 'Codice dell’altro telefono';
+
+  @override
+  String get pairPhoneBadCode =>
+      'Questo codice non corrisponde o è scaduto. Controllalo sull’altro telefono.';
+
+  @override
+  String get receiveVoice => 'Ricevi una voce da un telefono';
+
+  @override
+  String get receiveVoiceSub =>
+      'Una voce registrata da un genitore su un altro telefono';
+
+  @override
+  String get receiveInstructions =>
+      'Sul telefono con la voce registrata apri Hajánek → Voce → Collega un altro telefono e inserisci il codice';
+
+  @override
+  String get pairPhoneDone =>
+      'I telefoni sono collegati, le voci si scaricheranno da sole.';
 
   @override
   String minutes(int n) {

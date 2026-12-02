@@ -36,7 +36,7 @@ class _TvTaleScreenState extends ConsumerState<TvTaleScreen> {
     final presets = [...catalog.presets, ...?ref.watch(userPresetsProvider).value];
     final favourite = ref.watch(favouritesProvider).value?.contains(tale.id) ?? false;
     final voiceId = ref.watch(settingsProvider.select((s) => s.voiceId));
-    final voices = ref.watch(voiceProvider.select((s) => s.voices));
+    final voices = voiceChoices(ref.watch(voiceProvider.select((s) => s.voices)), ref.watch(contentLangProvider));
     final choices = backgroundChoices(catalog, tale, presets);
     final background = choices.firstWhere((c) => c.$1 == _background, orElse: () => choices.first);
 

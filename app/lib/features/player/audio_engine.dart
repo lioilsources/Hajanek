@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:just_audio/just_audio.dart';
 
 import '../../core/content_ref.dart';
+import '../voice/bundled_voice.dart';
 import 'voice_source.dart';
 
 /// Thin seam over the ambient players so the controller stays testable.
@@ -88,7 +89,11 @@ class JustAudioClipOutput implements ClipOutput {
     _finish();
     final c = _current = Completer<void>();
     try {
-      await _player.setFilePath(path);
+      if (path.startsWith(assetClipPrefix)) {
+        await _player.setAsset(path.substring(assetClipPrefix.length));
+      } else {
+        await _player.setFilePath(path);
+      }
       await _player.setVolume(volume.clamp(0.0, 1.0));
       if (!identical(_current, c)) return;
       unawaited(_player.play());

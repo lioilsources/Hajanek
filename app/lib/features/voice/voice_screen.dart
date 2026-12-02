@@ -8,6 +8,7 @@ import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../player/system_tts.dart';
 import '../settings/settings_controller.dart';
+import 'pairing_dialog.dart';
 import 'voice_api.dart';
 import 'voice_controller.dart';
 
@@ -75,6 +76,8 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
     void select(String id) => ref.read(settingsProvider.notifier).update((s) => s.copyWith(voiceId: id));
     final cloned = voices.voices.where((v) => v.id == selected).firstOrNull;
     final cloning = ref.watch(voiceCloningProvider);
+    final choices = voiceChoices(voices.voices, ref.watch(contentLangProvider));
+    final share = voiceSyncEnabled(cloning: cloning, voices: voices.voices);
 
     return Scaffold(
       appBar: AppBar(title: Text(S.voiceTitle)),
@@ -89,7 +92,7 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
             trailing: selected == systemVoiceId ? const Icon(Icons.check, color: Night.accent) : null,
             onTap: () => select(systemVoiceId),
           ),
-          for (final v in voices.voices)
+          for (final v in choices)
             ListTile(
               key: ValueKey('voice-${v.id}'),
               title: Text(v.name, style: const TextStyle(fontSize: 18)),
@@ -124,15 +127,35 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
               padding: EdgeInsets.fromLTRB(20, 8, 20, 0),
               child: Text(S.voiceBeta, style: TextStyle(color: Night.textDim)),
             ),
+          ],
+          // Share this device's voices: the other device shows a code.
+          if (share) ...[
             const SizedBox(height: 16),
             ListTile(
               key: const ValueKey('pair-tv'),
               leading: const Icon(Icons.tv),
               title: Text(S.pairTv, style: TextStyle(fontSize: 18)),
               subtitle: Text(S.pairTvSub),
-              onTap: () => showDialog<void>(context: context, builder: (_) => const ClaimTvDialog()),
+              onTap: () => showDialog<void>(context: context, builder: (_) => const ClaimDialog()),
+            ),
+            ListTile(
+              key: const ValueKey('pair-phone'),
+              leading: const Icon(Icons.phone_iphone),
+              title: Text(S.pairPhone, style: TextStyle(fontSize: 18)),
+              subtitle: Text(S.pairPhoneSub),
+              onTap: () => showDialog<void>(context: context, builder: (_) => const ClaimDialog(phone: true)),
             ),
           ],
+          // Take the voices of another phone: show a code to type in there.
+          // Beta only: docs/PRIVACY.md has no voice section for the store yet.
+          if (cloning)
+            ListTile(
+              key: const ValueKey('receive-voice'),
+              leading: const Icon(Icons.phonelink),
+              title: Text(S.receiveVoice, style: TextStyle(fontSize: 18)),
+              subtitle: Text(S.receiveVoiceSub),
+              onTap: () => showDialog<void>(context: context, builder: (_) => const PairingDialog(phone: true)),
+            ),
           if (voices.message != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
@@ -144,15 +167,17 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
   }
 }
 
-/// Phone side of pairing: type the code the TV shows.
-class ClaimTvDialog extends ConsumerStatefulWidget {
-  const ClaimTvDialog({super.key});
+/// Sharing side of pairing: type the code the TV (or, with [phone], the
+/// other phone) shows; that device joins this one's household.
+class ClaimDialog extends ConsumerStatefulWidget {
+  const ClaimDialog({super.key, this.phone = false});
+  final bool phone;
 
   @override
-  ConsumerState<ClaimTvDialog> createState() => _ClaimTvDialogState();
+  ConsumerState<ClaimDialog> createState() => _ClaimDialogState();
 }
 
-class _ClaimTvDialogState extends ConsumerState<ClaimTvDialog> {
+class _ClaimDialogState extends ConsumerState<ClaimDialog> {
   final _code = TextEditingController();
   bool _busy = false;
   String? _error;
@@ -174,14 +199,15 @@ class _ClaimTvDialogState extends ConsumerState<ClaimTvDialog> {
     try {
       if (api == null) throw VoiceApiException(msgOffline);
       await api.claimPairing(_digits);
-      Telemetry.feature('tv_pair');
+      if (!widget.phone) Telemetry.feature('tv_pair');
       if (!mounted) return;
       final messenger = ScaffoldMessenger.of(context);
       Navigator.of(context).pop();
-      messenger.showSnackBar(SnackBar(content: Text(S.pairTvDone)));
+      messenger.showSnackBar(SnackBar(content: Text(widget.phone ? S.pairPhoneDone : S.pairTvDone)));
     } on VoiceApiException catch (e) {
       Telemetry.errorShown('voice_api');
-      if (mounted) setState(() => _error = e.status == 404 || e.status == 409 ? S.pairBadCode : e.message);
+      final bad = widget.phone ? S.pairPhoneBadCode : S.pairBadCode;
+      if (mounted) setState(() => _error = e.status == 404 || e.status == 409 ? bad : e.message);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -189,12 +215,12 @@ class _ClaimTvDialogState extends ConsumerState<ClaimTvDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: Text(S.pairTv),
+        title: Text(widget.phone ? S.pairPhone : S.pairTv),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(S.pairTvHelp, style: TextStyle(color: Night.textDim)),
+            Text(widget.phone ? S.pairPhoneHelp : S.pairTvHelp, style: TextStyle(color: Night.textDim)),
             const SizedBox(height: 16),
             TextField(
               key: const ValueKey('pair-code-field'),
@@ -202,7 +228,8 @@ class _ClaimTvDialogState extends ConsumerState<ClaimTvDialog> {
               autofocus: true,
               keyboardType: TextInputType.number,
               style: const TextStyle(fontSize: 28, letterSpacing: 6),
-              decoration: InputDecoration(labelText: S.pairCode, errorText: _error, errorMaxLines: 3),
+              decoration: InputDecoration(
+                  labelText: widget.phone ? S.pairPhoneCode : S.pairCode, errorText: _error, errorMaxLines: 3),
               onChanged: (_) => setState(() {}),
             ),
           ],

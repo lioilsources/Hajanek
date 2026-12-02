@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -404,6 +405,39 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get pairClose => 'Valmis';
+
+  @override
+  String get pairPhone => 'Yhdistä toinen puhelin';
+
+  @override
+  String get pairPhoneSub =>
+      'Silloin äänesi lukee sadut myös toisessa puhelimessa';
+
+  @override
+  String get pairPhoneHelp =>
+      'Avaa toisessa puhelimessa Hajánek → Ääni → Hae ääni puhelimesta. Näkyviin tulee kuusinumeroinen koodi.';
+
+  @override
+  String get pairPhoneCode => 'Koodi toisesta puhelimesta';
+
+  @override
+  String get pairPhoneBadCode =>
+      'Koodi ei täsmää tai se on vanhentunut. Tarkista se toisesta puhelimesta.';
+
+  @override
+  String get receiveVoice => 'Hae ääni puhelimesta';
+
+  @override
+  String get receiveVoiceSub =>
+      'Ääni, jonka vanhempi on nauhoittanut toisella puhelimella';
+
+  @override
+  String get receiveInstructions =>
+      'Avaa puhelimessa, jossa ääni on nauhoitettu, Hajánek → Ääni → Yhdistä toinen puhelin ja syötä koodi';
+
+  @override
+  String get pairPhoneDone =>
+      'Puhelimet on yhdistetty. Äänet latautuvat itsestään.';
 
   @override
   String minutes(int n) {

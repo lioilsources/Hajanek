@@ -199,7 +199,7 @@ played, with which voice, with the ritual or not, with which timer.
 | Property | Type | Values |
 |---|---|---|
 | `tale` | enum | catalogue id: `budulinek`, `cervena-karkulka`, `dlouhy-siroky-bystrozraky`, `hrnecku-var`, `o-smolickovi`, `pernikova-chaloupka`, `sipkova-ruzenka`, `snehurka`, `tri-prasatka`, `zlatovlaska`, `other` (a tale from a later catalogue) |
-| `voice` | enum | `system` (the device's voice), `parent` (a cloned parent's voice) |
+| `voice` | enum | `system` (the device's voice), `parent` (a cloned parent's voice), `builtin` (the voice shipped in the app; a tale it has no clips for counts as `system`) |
 | `ritual` | bool | the “good night” ritual is on |
 | `timer` | enum | sleep timer: `off`, `5`, `10`, `20`, `30`, `45`, `60` (minutes), `end_of_tale`, `other` |
 | `layers` | int | background sound layers |

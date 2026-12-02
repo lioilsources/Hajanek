@@ -23,6 +23,7 @@ import 'features/player/audio_handler.dart';
 import 'features/player/player_controller.dart';
 import 'features/player/system_tts.dart';
 import 'features/settings/settings_controller.dart';
+import 'features/voice/bundled_voice.dart';
 import 'features/voice/voice_api.dart';
 import 'features/voice/voice_controller.dart';
 
@@ -64,10 +65,10 @@ Future<void> main() async {
     pauseProps: () => {'audio': telemetryAudio},
   ));
 
+  final assets = (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().toSet();
   final repo = CatalogRepository(
     loadAsset: rootBundle.loadString,
-    listBundledAssets: () async =>
-        (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().toSet(),
+    listBundledAssets: () async => assets,
     docsDir: getApplicationDocumentsDirectory,
   );
   final snapshot = await repo.init(taleLang);
@@ -111,9 +112,11 @@ Future<void> main() async {
       systemTtsProvider.overrideWithValue(SystemTtsSource(lang: taleLang)),
       clipOutputProvider.overrideWithValue(JustAudioClipOutput()),
       voicesDirProvider.overrideWithValue(voicesDir),
+      bundledClipsProvider.overrideWithValue(
+          {for (final a in assets) if (a.startsWith('assets/voices/${bundledVoice.dir}/')) a}),
       initialVoicesProvider.overrideWithValue(parentVoices),
-      if (voiceSyncEnabled(cloning: voiceCloningEnabled, voices: parentVoices))
-        voiceApiProvider.overrideWithValue(VoiceApi(tokens: SecureTokenStore())),
+      // Without a device token (no recording, no pairing) it sends nothing.
+      voiceApiProvider.overrideWithValue(VoiceApi(tokens: SecureTokenStore())),
     ],
     child: const HajanekApp(),
   ));

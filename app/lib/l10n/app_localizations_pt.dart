@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -404,6 +405,39 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get pairClose => 'Pronto';
+
+  @override
+  String get pairPhone => 'Conectar outro celular';
+
+  @override
+  String get pairPhoneSub =>
+      'Assim a sua voz também lê as histórias no outro celular';
+
+  @override
+  String get pairPhoneHelp =>
+      'No outro celular, abra Hajánek → Voz → Receber uma voz de um celular. Vai aparecer um código de seis dígitos.';
+
+  @override
+  String get pairPhoneCode => 'Código do outro celular';
+
+  @override
+  String get pairPhoneBadCode =>
+      'Este código não confere ou já expirou. Confira no outro celular.';
+
+  @override
+  String get receiveVoice => 'Receber uma voz de um celular';
+
+  @override
+  String get receiveVoiceSub =>
+      'Uma voz que um dos pais gravou em outro celular';
+
+  @override
+  String get receiveInstructions =>
+      'No celular com a voz gravada, abra Hajánek → Voz → Conectar outro celular e digite o código';
+
+  @override
+  String get pairPhoneDone =>
+      'Os celulares estão conectados, as vozes vão ser baixadas sozinhas.';
 
   @override
   String minutes(int n) {
@@ -891,6 +925,39 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get pairClose => 'Pronto';
 
   @override
+  String get pairPhone => 'Conectar outro celular';
+
+  @override
+  String get pairPhoneSub =>
+      'Assim a sua voz também lê as histórias no outro celular';
+
+  @override
+  String get pairPhoneHelp =>
+      'No outro celular, abra Hajánek → Voz → Receber uma voz de um celular. Vai aparecer um código de seis dígitos.';
+
+  @override
+  String get pairPhoneCode => 'Código do outro celular';
+
+  @override
+  String get pairPhoneBadCode =>
+      'Este código não confere ou já expirou. Confira no outro celular.';
+
+  @override
+  String get receiveVoice => 'Receber uma voz de um celular';
+
+  @override
+  String get receiveVoiceSub =>
+      'Uma voz que um dos pais gravou em outro celular';
+
+  @override
+  String get receiveInstructions =>
+      'No celular com a voz gravada, abra Hajánek → Voz → Conectar outro celular e digite o código';
+
+  @override
+  String get pairPhoneDone =>
+      'Os celulares estão conectados, as vozes vão ser baixadas sozinhas.';
+
+  @override
   String minutes(int n) {
     return '$n min';
   }
@@ -1374,6 +1441,39 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get pairClose => 'Concluído';
+
+  @override
+  String get pairPhone => 'Ligar outro telemóvel';
+
+  @override
+  String get pairPhoneSub =>
+      'Assim a sua voz também lê as histórias no outro telemóvel';
+
+  @override
+  String get pairPhoneHelp =>
+      'No outro telemóvel, abra Hajánek → Voz → Receber uma voz de um telemóvel. Aparece um código de seis dígitos.';
+
+  @override
+  String get pairPhoneCode => 'Código do outro telemóvel';
+
+  @override
+  String get pairPhoneBadCode =>
+      'Este código não corresponde ou já expirou. Confirme-o no outro telemóvel.';
+
+  @override
+  String get receiveVoice => 'Receber uma voz de um telemóvel';
+
+  @override
+  String get receiveVoiceSub =>
+      'Uma voz que um dos pais gravou noutro telemóvel';
+
+  @override
+  String get receiveInstructions =>
+      'No telemóvel com a voz gravada, abra Hajánek → Voz → Ligar outro telemóvel e introduza o código';
+
+  @override
+  String get pairPhoneDone =>
+      'Os telemóveis estão ligados. As vozes são descarregadas automaticamente.';
 
   @override
   String minutes(int n) {

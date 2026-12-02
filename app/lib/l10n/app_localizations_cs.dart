@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -401,6 +402,37 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get pairClose => 'Hotovo';
+
+  @override
+  String get pairPhone => 'Propojit další telefon';
+
+  @override
+  String get pairPhoneSub =>
+      'Tvůj hlas pak bude číst pohádky i na druhém telefonu';
+
+  @override
+  String get pairPhoneHelp =>
+      'Na druhém telefonu otevři Hajánek → Hlas → Přijmout hlas z telefonu. Ukáže se šestimístný kód.';
+
+  @override
+  String get pairPhoneCode => 'Kód z druhého telefonu';
+
+  @override
+  String get pairPhoneBadCode =>
+      'Tenhle kód nesedí nebo už vypršel. Zkontroluj ho na druhém telefonu.';
+
+  @override
+  String get receiveVoice => 'Přijmout hlas z telefonu';
+
+  @override
+  String get receiveVoiceSub => 'Hlas, který rodič nahrál na jiném telefonu';
+
+  @override
+  String get receiveInstructions =>
+      'Na telefonu s nahraným hlasem otevři Hajánek → Hlas → Propojit další telefon a zadej kód';
+
+  @override
+  String get pairPhoneDone => 'Telefony jsou propojené, hlasy se stáhnou samy.';
 
   @override
   String minutes(int n) {

@@ -14,6 +14,7 @@ import 'package:hajanek/features/catalog/catalog_models.dart';
 import 'package:hajanek/features/catalog/catalog_repository.dart';
 import 'package:hajanek/features/catalog/catalog_sync.dart';
 import 'package:hajanek/features/voice/record_voice_screen.dart';
+import 'package:hajanek/features/voice/bundled_voice.dart';
 import 'package:hajanek/features/voice/voice_api.dart';
 import 'package:hajanek/features/voice/voice_controller.dart';
 import 'package:hajanek/features/voice/voice_screen.dart';
@@ -66,7 +67,7 @@ void main() {
 
     await tester.tap(find.text('Červená Karkulka'));
     await tester.pumpAndSettle();
-    expect(find.text('Hlas telefonu'), findsOneWidget);
+    expect(find.text(bundledVoice.name), findsOneWidget, reason: 'the built-in voice by default');
     expect(find.text('Spustit'), findsOneWidget);
   });
 
@@ -98,10 +99,13 @@ void main() {
 
     Finder check(String key) =>
         find.descendant(of: find.byKey(ValueKey(key)), matching: find.byIcon(Icons.check));
-    expect(check('voice-system'), findsOneWidget);
+    // The built-in voice is listed first and chosen by default.
+    expect(check('voice-$bundledVoiceId'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const ValueKey('voice-$bundledVoiceId')), matching: find.byIcon(Icons.delete_outline)),
+        findsNothing);
     await tester.tap(find.text('Táta'));
     await tester.pumpAndSettle();
-    expect(check('voice-system'), findsNothing);
+    expect(check('voice-$bundledVoiceId'), findsNothing);
     expect(check('voice-v2'), findsOneWidget);
     expect(find.text(S.voiceMissingClips), findsOneWidget);
   });
@@ -112,6 +116,19 @@ void main() {
     expect(find.text('Hlas telefonu'), findsOneWidget);
     expect(find.text(S.voiceRecord), findsNothing);
     expect(find.byKey(const ValueKey('pair-tv')), findsNothing);
+  });
+
+  testWidgets('voice screen without cloning but with a voice: shares it, records nothing', (tester) async {
+    await tester.pumpWidget(app(
+        czech: true,
+        home: const VoiceScreen(),
+        cloning: false,
+        voices: const [LocalVoice(id: 'v1', name: 'Táta', status: VoiceStatus.ready)]));
+    await tester.pumpAndSettle();
+    expect(find.text(S.voiceRecord), findsNothing);
+    expect(find.byKey(const ValueKey('receive-voice')), findsNothing);
+    expect(find.byKey(const ValueKey('pair-tv')), findsOneWidget);
+    expect(find.byKey(const ValueKey('pair-phone')), findsOneWidget);
   });
 
   testWidgets('record screen fills the name into the consent sentence', (tester) async {

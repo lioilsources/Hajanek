@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -402,6 +403,39 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get pairClose => 'Kész';
+
+  @override
+  String get pairPhone => 'Másik telefon csatlakoztatása';
+
+  @override
+  String get pairPhoneSub =>
+      'Így a hangod a másik telefonon is felolvassa a meséket';
+
+  @override
+  String get pairPhoneHelp =>
+      'A másik telefonon nyisd meg: Hajánek → Hang → Hang átvétele telefonról. Megjelenik egy hatjegyű kód.';
+
+  @override
+  String get pairPhoneCode => 'Kód a másik telefonról';
+
+  @override
+  String get pairPhoneBadCode =>
+      'Ez a kód nem egyezik vagy lejárt. Ellenőrizd a másik telefonon.';
+
+  @override
+  String get receiveVoice => 'Hang átvétele telefonról';
+
+  @override
+  String get receiveVoiceSub =>
+      'Egy hang, amelyet egy szülő egy másik telefonon vett fel';
+
+  @override
+  String get receiveInstructions =>
+      'A felvett hangot tartalmazó telefonon nyisd meg: Hajánek → Hang → Másik telefon csatlakoztatása, és írd be a kódot';
+
+  @override
+  String get pairPhoneDone =>
+      'A telefonok csatlakoztatva. A hangok maguktól letöltődnek.';
 
   @override
   String minutes(int n) {

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -403,6 +404,39 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get pairClose => 'Xong';
+
+  @override
+  String get pairPhone => 'Kết nối điện thoại khác';
+
+  @override
+  String get pairPhoneSub =>
+      'Khi đó giọng của bạn cũng sẽ đọc truyện trên điện thoại kia';
+
+  @override
+  String get pairPhoneHelp =>
+      'Trên điện thoại kia, mở Hajánek → Giọng đọc → Nhận giọng từ điện thoại. Một mã sáu chữ số sẽ hiện ra.';
+
+  @override
+  String get pairPhoneCode => 'Mã trên điện thoại kia';
+
+  @override
+  String get pairPhoneBadCode =>
+      'Mã này không khớp hoặc đã hết hạn. Hãy kiểm tra trên điện thoại kia.';
+
+  @override
+  String get receiveVoice => 'Nhận giọng từ điện thoại';
+
+  @override
+  String get receiveVoiceSub =>
+      'Giọng do bố hoặc mẹ ghi âm trên điện thoại khác';
+
+  @override
+  String get receiveInstructions =>
+      'Trên điện thoại có giọng đã ghi âm, mở Hajánek → Giọng đọc → Kết nối điện thoại khác và nhập mã';
+
+  @override
+  String get pairPhoneDone =>
+      'Các điện thoại đã được kết nối. Các giọng sẽ tự tải về.';
 
   @override
   String minutes(int n) {

@@ -934,6 +934,60 @@ abstract class AppLocalizations {
   /// **'Hotovo'**
   String get pairClose;
 
+  /// No description provided for @pairPhone.
+  ///
+  /// In cs, this message translates to:
+  /// **'Propojit další telefon'**
+  String get pairPhone;
+
+  /// No description provided for @pairPhoneSub.
+  ///
+  /// In cs, this message translates to:
+  /// **'Tvůj hlas pak bude číst pohádky i na druhém telefonu'**
+  String get pairPhoneSub;
+
+  /// No description provided for @pairPhoneHelp.
+  ///
+  /// In cs, this message translates to:
+  /// **'Na druhém telefonu otevři Hajánek → Hlas → Přijmout hlas z telefonu. Ukáže se šestimístný kód.'**
+  String get pairPhoneHelp;
+
+  /// No description provided for @pairPhoneCode.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kód z druhého telefonu'**
+  String get pairPhoneCode;
+
+  /// No description provided for @pairPhoneBadCode.
+  ///
+  /// In cs, this message translates to:
+  /// **'Tenhle kód nesedí nebo už vypršel. Zkontroluj ho na druhém telefonu.'**
+  String get pairPhoneBadCode;
+
+  /// No description provided for @receiveVoice.
+  ///
+  /// In cs, this message translates to:
+  /// **'Přijmout hlas z telefonu'**
+  String get receiveVoice;
+
+  /// No description provided for @receiveVoiceSub.
+  ///
+  /// In cs, this message translates to:
+  /// **'Hlas, který rodič nahrál na jiném telefonu'**
+  String get receiveVoiceSub;
+
+  /// No description provided for @receiveInstructions.
+  ///
+  /// In cs, this message translates to:
+  /// **'Na telefonu s nahraným hlasem otevři Hajánek → Hlas → Propojit další telefon a zadej kód'**
+  String get receiveInstructions;
+
+  /// No description provided for @pairPhoneDone.
+  ///
+  /// In cs, this message translates to:
+  /// **'Telefony jsou propojené, hlasy se stáhnou samy.'**
+  String get pairPhoneDone;
+
   /// No description provided for @minutes.
   ///
   /// In cs, this message translates to:

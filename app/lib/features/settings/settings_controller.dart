@@ -9,6 +9,10 @@ import '../catalog/catalog_models.dart';
 import '../player/ritual.dart';
 import '../player/system_tts.dart';
 import '../timer/sleep_timer.dart';
+import '../voice/bundled_voice.dart';
+
+/// The built-in voice; tales it has no clips for are read by the phone.
+const defaultVoiceId = bundledVoiceId;
 
 class AppSettings {
   const AppSettings({
@@ -18,7 +22,7 @@ class AppSettings {
     this.tailMinutes = 20,
     this.timer = const SleepTimerOption.off(),
     this.balance = 0.5,
-    this.voiceId = systemVoiceId,
+    this.voiceId = defaultVoiceId,
     this.vocative = '',
     this.czechHintDismissed = false,
     this.lang = '',
@@ -91,6 +95,7 @@ class AppSettings {
         'timer': '${timer.code}',
         'balance': '$balance',
         'voice_id': voiceId,
+        'voice_builtin': 'offered',
         'vocative': vocative,
         'czech_hint_dismissed': '$czechHintDismissed',
         'lang': lang,
@@ -118,7 +123,11 @@ class AppSettings {
       tailMinutes: int.tryParse(v['tail_min'] ?? '') ?? d.tailMinutes,
       timer: SleepTimerOption.fromCode(int.tryParse(v['timer'] ?? '') ?? 0),
       balance: (double.tryParse(v['balance'] ?? '') ?? d.balance).clamp(0.0, 1.0),
-      voiceId: v['voice_id'] ?? d.voiceId,
+      // Settings saved before the built-in voice say "system" because there
+      // was nothing else to pick: they get the built-in voice once.
+      voiceId: v['voice_id'] == null || (v['voice_id'] == systemVoiceId && v['voice_builtin'] == null)
+          ? d.voiceId
+          : v['voice_id']!,
       vocative: v['vocative'] ?? d.vocative,
       czechHintDismissed: v['czech_hint_dismissed'] == 'true',
       lang: supportedLangs.contains(v['lang']) ? v['lang']! : '',

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -404,6 +405,39 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get pairClose => 'முடிந்தது';
+
+  @override
+  String get pairPhone => 'மற்றொரு தொலைபேசியை இணை';
+
+  @override
+  String get pairPhoneSub =>
+      'பிறகு உங்கள் குரல் மற்ற தொலைபேசியிலும் கதைகளைப் படிக்கும்';
+
+  @override
+  String get pairPhoneHelp =>
+      'மற்ற தொலைபேசியில் Hajánek → குரல் → தொலைபேசியிலிருந்து குரலைப் பெறு என்பதைத் திறக்கவும். ஆறு இலக்கக் குறியீடு தோன்றும்.';
+
+  @override
+  String get pairPhoneCode => 'மற்ற தொலைபேசியில் உள்ள குறியீடு';
+
+  @override
+  String get pairPhoneBadCode =>
+      'இந்தக் குறியீடு பொருந்தவில்லை அல்லது காலாவதியானது. மற்ற தொலைபேசியில் சரிபாருங்கள்.';
+
+  @override
+  String get receiveVoice => 'தொலைபேசியிலிருந்து குரலைப் பெறு';
+
+  @override
+  String get receiveVoiceSub =>
+      'பெற்றோர் மற்றொரு தொலைபேசியில் பதிவு செய்த குரல்';
+
+  @override
+  String get receiveInstructions =>
+      'குரல் பதிவான தொலைபேசியில் Hajánek → குரல் → மற்றொரு தொலைபேசியை இணை என்பதைத் திறந்து குறியீட்டை உள்ளிடுங்கள்';
+
+  @override
+  String get pairPhoneDone =>
+      'தொலைபேசிகள் இணைக்கப்பட்டன. குரல்கள் தாமாகவே பதிவிறங்கும்.';
 
   @override
   String minutes(int n) {

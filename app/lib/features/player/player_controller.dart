@@ -12,6 +12,7 @@ import '../catalog/catalog_controller.dart';
 import '../catalog/catalog_models.dart';
 import '../settings/settings_controller.dart';
 import '../timer/sleep_timer.dart';
+import '../voice/bundled_voice.dart';
 import 'audio_engine.dart';
 import 'audio_handler.dart';
 import 'ritual.dart';
@@ -95,6 +96,9 @@ final clipOutputProvider = Provider<ClipOutput?>((ref) => null);
 /// `applicationSupport/voices`; clips of voice X live in `{dir}/X/`.
 final voicesDirProvider = Provider<String?>((ref) => null);
 
+/// Asset paths of the built-in voice's clips (from the asset manifest in main()).
+final bundledClipsProvider = Provider<Set<String>>((ref) => const {});
+
 final playerProvider = NotifierProvider<PlayerController, PlayerState>(PlayerController.new);
 
 /// Volume multipliers for a balance slider value b in 0..1.
@@ -146,12 +150,25 @@ class PlayerController extends Notifier<PlayerState> {
     return PlayerState(layers: s.lastMix, balance: s.balance, timer: s.timer);
   }
 
-  VoiceSource _voiceFor(String voiceId) {
+  VoiceSource _voiceFor(String voiceId, Script script) {
     final system = ref.read(systemTtsProvider) ?? SilentVoiceSource();
     final out = ref.read(clipOutputProvider);
     final dir = ref.read(voicesDirProvider);
-    if (voiceId == systemVoiceId || out == null || dir == null) return system;
-    return ClonedVoiceSource(voiceId: voiceId, clipDir: '$dir/$voiceId', output: out, fallback: system);
+    final builtIn = voiceId == bundledVoice.id;
+    final bundled = builtIn ? ref.read(bundledClipsProvider) : const <String>{};
+    if (voiceId == systemVoiceId || out == null || (dir == null && bundled.isEmpty)) return system;
+    final cloned = ClonedVoiceSource(
+      voiceId: voiceId,
+      clipDir: dir == null ? null : '$dir/$voiceId',
+      output: out,
+      fallback: system,
+      bundled: bundled,
+      assetFor: bundledVoice.assetPath,
+    );
+    // The built-in voice reads a tale only whole: a paid tale (or one changed
+    // since the build) would otherwise switch voices on its shared sentences.
+    if (builtIn && !script.items.whereType<Utterance>().every(cloned.hasClip)) return system;
+    return cloned;
   }
 
   /// Returns false when the tale's script can't be loaded.
@@ -171,7 +188,7 @@ class PlayerController extends Notifier<PlayerState> {
     }
     await stop(reason: 'replaced');
     final now = _now();
-    final voice = _voice = _voiceFor(settings.voiceId);
+    final voice = _voice = _voiceFor(settings.voiceId, script);
     final items = script.items;
     _script = ScriptSequencer(
       items: items,
@@ -195,7 +212,11 @@ class PlayerController extends Notifier<PlayerState> {
     );
     _startFlow(Telemetry.flow('tale_play', {
       'tale': telemetryTale(tale.id),
-      'voice': settings.voiceId == systemVoiceId ? 'system' : 'parent',
+      'voice': voice is! ClonedVoiceSource
+          ? 'system'
+          : voice.voiceId == bundledVoice.id
+              ? 'builtin'
+              : 'parent',
       'ritual': ritual,
       'timer': telemetryTimer(state.timer),
       'layers': layers.length,

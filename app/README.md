@@ -33,12 +33,18 @@ flutter analyze
 | `CATALOG_URL` | `https://lioilsources.github.io/hajanek-content/catalog.json` | odkud se stahuje katalog |
 | `API_URL` | `https://hajanek-api.ol1n.com` | hajanek-api (registrace zařízení, hlasy rodičů, klipy) |
 | `FORM_FACTOR` | – | `tv` vynutí TV rozhraní (např. na telefonním emulátoru), `phone` telefonní. Bez něj rozhoduje platforma: Android `UiModeManager` (kanál `com.ol1n.hajanek/device`, `isTv`). |
-| `VOICE_CLONING` | `false` | klonování hlasu rodiče a párování TV jako beta zdarma (`true` pro vývoj a TestFlight betu). Vypnuté = appka vůbec nemluví s `hajanek-api` a nenabízí nahrávání. Placená verze viz [`docs/IAP_PLAN.md`](../docs/IAP_PLAN.md). |
+| `VOICE_CLONING` | `false` | klonování hlasu rodiče a příjem hlasu z jiného telefonu jako beta zdarma (`true` pro vývoj a TestFlight betu). Vypnuté = appka nenabízí nahrávání ani příjem hlasu a s `hajanek-api` mluví, jen když už nějaký hlas má (ten pak umí sdílet s TV a dalším telefonem). Placená verze viz [`docs/IAP_PLAN.md`](../docs/IAP_PLAN.md). |
 | `TELEMETRY_KEY`, `TELEMETRY_HOST` | – | anonymní statistiky používání ([`docs/telemetry.md`](../docs/telemetry.md)). Bez nich appka nic nezaznamená ani neodešle a vypínač v nastavení se nezobrazí. Release workflowy je berou ze secrets. |
 | `TELEMETRY_DEBUG` | `false` | `true` vypíše události do konzole místo odeslání |
 | `INCLUDE_DRAFTS` | `true` | ukázat pohádky, jejichž skript v bundlu má `status: draft`. **Pro release musí být `false`** (`flutter build ipa --dart-define=INCLUDE_DRAFTS=false`). Drafty jsou zatím i v publikovaném katalogu (`forge publish --drafts`, kvůli testu s Alexkem); appka je pozná podle `status` skriptu. |
 
-Appka mluví jen s Pages (katalog), se zapnutým `VOICE_CLONING` s `hajanek-api` a s klíčem
+Vestavěný hlas (Olin) jsou klipy pohádek zdarma v `assets/voices/olin/`
+(`lib/features/voice/bundled_voice.dart`). Po změně skriptu pohádky zdarma
+je potřeba hlas pro ni znovu vyrenderovat a spustit `tools/bundle_voice.sh`;
+`test/bundled_voice_test.dart` do té doby padá. Pohádku, pro kterou nemá
+všechny klipy, přečte celou hlas telefonu.
+
+Appka mluví jen s Pages (katalog), s `hajanek-api` (se zapnutým `VOICE_CLONING`, nebo když už má hlas) a s klíčem
 `TELEMETRY_KEY` s příjemcem statistik (StoreMetrics); nikdy s `llm.ol1n.com`
 a nepotřebuje žádné CF Access tajnosti.
 

@@ -125,6 +125,15 @@
   "pairExpired": "Kód vypršel.",
   "pairNewCode": "Nový kód",
   "pairClose": "Hotovo",
+  "pairPhone": "Propojit další telefon",
+  "pairPhoneSub": "Tvůj hlas pak bude číst pohádky i na druhém telefonu",
+  "pairPhoneHelp": "Na druhém telefonu otevři Hajánek → Hlas → Přijmout hlas z telefonu. Ukáže se šestimístný kód.",
+  "pairPhoneCode": "Kód z druhého telefonu",
+  "pairPhoneBadCode": "Tenhle kód nesedí nebo už vypršel. Zkontroluj ho na druhém telefonu.",
+  "receiveVoice": "Přijmout hlas z telefonu",
+  "receiveVoiceSub": "Hlas, který rodič nahrál na jiném telefonu",
+  "receiveInstructions": "Na telefonu s nahraným hlasem otevři Hajánek → Hlas → Propojit další telefon a zadej kód",
+  "pairPhoneDone": "Telefony jsou propojené, hlasy se stáhnou samy.",
   "minutes": "{n} min",
   "@minutes": {
     "placeholders": {

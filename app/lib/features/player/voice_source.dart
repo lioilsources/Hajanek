@@ -3,6 +3,7 @@ import 'dart:io';
 
 import '../../core/script/script.dart';
 import '../../core/script/tone.dart';
+import '../voice/bundled_voice.dart';
 
 /// Speaks one utterance at a time. [speak] completes when the utterance has
 /// finished or after [stop]; stopping mid-utterance is how pause works (the
@@ -24,9 +25,11 @@ abstract interface class ClipOutput {
   Future<void> stop();
 }
 
-/// The parent's cloned voice: a pre-rendered clip per utterance
-/// (`{dir}/{utterance_key}.m4a`, CONTRACTS §7–8). A missing clip is read by
-/// [fallback] (the phone's voice), so a voice still being prepared works.
+/// A cloned voice: a pre-rendered clip per utterance, downloaded
+/// (`{clipDir}/{utterance_key}.m4a`, CONTRACTS §7–8) or, for the built-in
+/// voice, in the app bundle ([bundled] asset paths, [assetFor] key → path).
+/// A missing clip is read by [fallback] (the phone's voice), so a voice
+/// still being prepared works.
 class ClonedVoiceSource implements VoiceSource {
   ClonedVoiceSource({
     required this.voiceId,
@@ -34,22 +37,36 @@ class ClonedVoiceSource implements VoiceSource {
     required this.output,
     required this.fallback,
     bool Function(String path)? exists,
+    this.bundled = const {},
+    this.assetFor,
   }) : _exists = exists ?? ((p) => File(p).existsSync());
 
   final String voiceId;
-  final String clipDir;
+  final String? clipDir;
   final ClipOutput output;
   final VoiceSource fallback;
+  final Set<String> bundled;
+  final String Function(String key)? assetFor;
   final bool Function(String path) _exists;
   double _gain = 1;
   double _toneVolume = 1;
 
-  String clipPath(Utterance u) => '$clipDir/${u.keyFor(voiceId)}.m4a';
+  /// The clip of [u] (a file, or `asset:` + asset path), or null.
+  String? clipPath(Utterance u) {
+    final key = u.keyFor(voiceId);
+    final dir = clipDir;
+    if (dir != null && _exists('$dir/$key.m4a')) return '$dir/$key.m4a';
+    final asset = assetFor?.call(key);
+    if (asset != null && bundled.contains(asset)) return '$assetClipPrefix$asset';
+    return null;
+  }
+
+  bool hasClip(Utterance u) => clipPath(u) != null;
 
   @override
   Future<void> speak(Utterance u, ToneParams tone) {
     final path = clipPath(u);
-    if (!_exists(path)) return fallback.speak(u, tone);
+    if (path == null) return fallback.speak(u, tone);
     _toneVolume = tone.volume;
     return output.play(path, _toneVolume * _gain);
   }
