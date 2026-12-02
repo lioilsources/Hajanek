@@ -190,9 +190,9 @@ v nastavení ukáže jako „hlas se ještě připravuje“).
 | GET | `/v1/catalog/version` | – | `{"version":3,"url":"…"}` |
 | POST | `/v1/devices` | – (rate limit / IP) | anonymní registrace → `{device_id, token}`; zařízení dostane vlastní novou domácnost |
 | DELETE | `/v1/devices/me` | device | smaže zařízení a hlasy, které **samo nahrálo** (hlasy ostatních členů domácnosti zůstanou) |
-| POST | `/v1/pairings` | device (TV; rate limit / IP jako `/v1/devices`) | nový párovací kód → `201 {code, expires_at}` |
-| GET | `/v1/pairings/{code}` | device (jen TV, která kód vytvořila) | `{status: pending|claimed, expires_at}` |
-| POST | `/v1/pairings/{code}/claim` | device (telefon; 5 pokusů / min / IP) | TV přejde do domácnosti volajícího → `200 {status: "claimed"}` |
+| POST | `/v1/pairings` | device (TV nebo telefon, který chce hlas jiného; rate limit / IP jako `/v1/devices`) | nový párovací kód → `201 {code, expires_at}` |
+| GET | `/v1/pairings/{code}` | device (jen zařízení, které kód vytvořilo) | `{status: pending|claimed, expires_at}` |
+| POST | `/v1/pairings/{code}/claim` | device (telefon s hlasem; 5 pokusů / min / IP) | tvůrce kódu (TV nebo telefon) přejde do domácnosti volajícího → `200 {status: "claimed"}` |
 | POST | `/v1/voices` | device | multipart `sample` (wav/m4a, 5–30 s), `name`, `consent=true`, `consent_text` → `201 {voice}` (`status: pending`) |
 | GET | `/v1/voices` | device (domácnost) | `{voices: [voice]}` — hlasy celé domácnosti |
 | GET | `/v1/voices/{id}` | device (domácnost) | `{id, name, status: pending|ready|failed|deleting, error?, owned, created_at}` |
@@ -214,7 +214,7 @@ v nastavení ukáže jako „hlas se ještě připravuje“).
 `device` = `Authorization: Bearer <device token>`. Token je náhodných 32 B,
 server drží jen jeho sha256. Žádné e-maily ani účty.
 
-Domácnost a párování (TV):
+Domácnost a párování (TV i telefon):
 
 - Každé zařízení patří právě do jedné **domácnosti** (`devices.household_id`,
   migrace `0003_households` založila každému dosavadnímu zařízení vlastní).
@@ -303,6 +303,13 @@ utterance_key = hex(sha256(utf8(voice_id + "\x1f" + tone + "\x1f" + text)))
    `GET /v1/voices` hlasy domácnosti (`owned: false`), sama si smí vyžádat
    render a stahuje klipy stejně jako telefon (krok 4–5). Hlas nikdy
    nenahrává ani nemaže.
+   Párování telefonů je stejné: telefon, který hlas chce (Hlas → Přijmout
+   hlas z telefonu), ukáže kód a polluje; telefon s hlasem (Hlas → Propojit
+   další telefon) kód zadá. Telefon s kódem přejde do domácnosti i s hlasy,
+   které sám nahrál, takže oba pak vidí hlasy obou (mazat smí jen vlastník).
+   Ze staré domácnosti odchází jen on (spárovaná TV v ní zůstane). Na
+   telefonu je příjem jen se zapnutým `VOICE_CLONING`; propojit TV nebo další
+   telefon jde i bez něj, pokud telefon nějaký hlas má.
 7. Smazání: `DELETE /v1/voices/{id}` (jen vlastník) → u nás hned pryč, job
    `voice_delete` smaže hlas i v audio službě; zmizí tím i ze spárovaných TV.
 

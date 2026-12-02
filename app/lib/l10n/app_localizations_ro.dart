@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -402,6 +403,39 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get pairClose => 'Gata';
+
+  @override
+  String get pairPhone => 'Conectează alt telefon';
+
+  @override
+  String get pairPhoneSub =>
+      'Atunci vocea ta va citi poveștile și pe celălalt telefon';
+
+  @override
+  String get pairPhoneHelp =>
+      'Pe celălalt telefon, deschide Hajánek → Voce → Primește o voce de pe un telefon. Va apărea un cod din șase cifre.';
+
+  @override
+  String get pairPhoneCode => 'Codul de pe celălalt telefon';
+
+  @override
+  String get pairPhoneBadCode =>
+      'Codul nu se potrivește sau a expirat. Verifică-l pe celălalt telefon.';
+
+  @override
+  String get receiveVoice => 'Primește o voce de pe un telefon';
+
+  @override
+  String get receiveVoiceSub =>
+      'O voce înregistrată de un părinte pe alt telefon';
+
+  @override
+  String get receiveInstructions =>
+      'Pe telefonul cu vocea înregistrată, deschide Hajánek → Voce → Conectează alt telefon și introdu codul';
+
+  @override
+  String get pairPhoneDone =>
+      'Telefoanele sunt conectate. Vocile se descarcă singure.';
 
   @override
   String minutes(int n) {

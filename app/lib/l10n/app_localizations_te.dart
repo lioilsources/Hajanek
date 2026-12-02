@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -405,6 +406,39 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get pairClose => 'పూర్తయింది';
+
+  @override
+  String get pairPhone => 'మరో ఫోన్‌ను కనెక్ట్ చేయి';
+
+  @override
+  String get pairPhoneSub =>
+      'అప్పుడు మీ గొంతు మరో ఫోన్‌లో కూడా కథలు చదువుతుంది';
+
+  @override
+  String get pairPhoneHelp =>
+      'మరో ఫోన్‌లో Hajánek → గొంతు → ఫోన్ నుంచి గొంతు తీసుకో తెరవండి. ఆరు అంకెల కోడ్ కనిపిస్తుంది.';
+
+  @override
+  String get pairPhoneCode => 'మరో ఫోన్‌లోని కోడ్';
+
+  @override
+  String get pairPhoneBadCode =>
+      'ఈ కోడ్ సరిపోలడం లేదు లేదా గడువు ముగిసింది. మరో ఫోన్‌లో చూసుకోండి.';
+
+  @override
+  String get receiveVoice => 'ఫోన్ నుంచి గొంతు తీసుకో';
+
+  @override
+  String get receiveVoiceSub =>
+      'తల్లిదండ్రులు మరో ఫోన్‌లో రికార్డ్ చేసిన గొంతు';
+
+  @override
+  String get receiveInstructions =>
+      'గొంతు రికార్డ్ అయిన ఫోన్‌లో Hajánek → గొంతు → మరో ఫోన్‌ను కనెక్ట్ చేయి తెరిచి కోడ్ నమోదు చేయండి';
+
+  @override
+  String get pairPhoneDone =>
+      'ఫోన్‌లు కనెక్ట్ అయ్యాయి. గొంతులు వాటంతట అవే డౌన్‌లోడ్ అవుతాయి.';
 
   @override
   String minutes(int n) {

@@ -60,7 +60,9 @@ GitHubu:
 
 ## Hlas, který čte pohádky
 
-Pohádky čte řečový engine, který je součástí telefonu nebo televize. Řídí ho
+Pohádky zdarma v češtině čte hlas, který je přibalený přímo v appce (hotové
+nahrávky; nic se kvůli němu neposílá). Ostatní pohádky, a všechny, když si
+vyberete hlas telefonu, čte řečový engine, který je součástí telefonu nebo televize. Řídí ho
 výrobce zařízení (Apple, Google) a platí pro něj jeho zásady. Podle
 nastavení zařízení může text pohádky zpracovat i online.
 

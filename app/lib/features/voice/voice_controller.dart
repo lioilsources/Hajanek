@@ -11,6 +11,7 @@ import '../catalog/catalog_controller.dart';
 import '../player/player_controller.dart';
 import '../player/system_tts.dart';
 import '../settings/settings_controller.dart';
+import 'bundled_voice.dart';
 import 'voice_api.dart';
 
 /// A parent's voice as this phone remembers it (works offline).
@@ -162,24 +163,35 @@ class VoiceState {
       );
 }
 
+/// The voices to choose from: the built-in one (when the tales are in its
+/// language and the household didn't bring the same voice) and the parent
+/// voices on this device.
+List<LocalVoice> voiceChoices(List<LocalVoice> voices, String contentLang) => [
+      if (contentLang == bundledVoice.lang && !voices.any((v) => v.id == bundledVoice.id))
+        LocalVoice(
+            id: bundledVoice.id, name: bundledVoice.name, status: VoiceStatus.ready, done: 1, total: 1, owned: false),
+      ...voices,
+    ];
+
 /// Overridden in main() with what drift holds under [parentVoicesKey].
 final initialVoicesProvider = Provider<List<LocalVoice>>((ref) => const []);
 
-/// Parent voice cloning, and TV pairing, which only shares cloned voices.
-/// Off in store builds until cloning has a commercial engine and its
-/// purchase (docs/IAP_PLAN.md); `--dart-define=VOICE_CLONING=true` turns it
-/// on as a free beta. Off means the app never talks to hajanek-api.
+/// Parent voice recording (cloning). Off in store builds until cloning has a
+/// commercial engine and its purchase (docs/IAP_PLAN.md);
+/// `--dart-define=VOICE_CLONING=true` turns it on as a free beta, with taking
+/// a voice from another phone. Off, the app talks to hajanek-api only for the
+/// voices it already holds (and shares them with a TV or another phone).
 const voiceCloningEnabled = bool.fromEnvironment('VOICE_CLONING');
 final voiceCloningProvider = Provider<bool>((ref) => voiceCloningEnabled);
 
-/// Whether the app talks to hajanek-api: with cloning on, or when the phone
-/// already holds a parent voice (recorded in the beta, or shared by pairing)
-/// — that voice keeps getting the clips of new tales even in a store build
-/// with cloning off. Recording and pairing stay hidden there.
+/// Whether this device has voices to share (pairing a TV or another phone)
+/// and the privacy note mentions them: with cloning on, or when it already
+/// holds a parent voice (recorded in the beta, or shared by pairing).
 bool voiceSyncEnabled({required bool cloning, required List<LocalVoice> voices}) =>
     cloning || voices.isNotEmpty;
 
-/// Null in tests unless a mock is injected, and when [voiceSyncEnabled] is false.
+/// Null in tests unless a mock is injected. A device that never registered
+/// (no recording, no pairing) sends nothing through it.
 final voiceApiProvider = Provider<VoiceApi?>((ref) => null);
 
 /// Whether the phone has a voice for the current language: true / false
@@ -227,6 +239,13 @@ class VoiceController extends Notifier<VoiceState> {
       }
       unawaited(refresh());
     });
+  }
+
+  /// After this device joined another one's household: the first refresh
+  /// brings its voices, then poll until their clips are in.
+  Future<void> paired() async {
+    await refresh();
+    startPolling();
   }
 
   Future<void> upload({
@@ -362,7 +381,8 @@ class VoiceController extends Notifier<VoiceState> {
     for (final id in gone) {
       unawaited(_deleteClips(id));
     }
-    if (gone.contains(ref.read(settingsProvider).voiceId)) {
+    final selected = ref.read(settingsProvider).voiceId;
+    if (gone.contains(selected) && selected != bundledVoice.id) {
       ref.read(settingsProvider.notifier).update((s) => s.copyWith(voiceId: systemVoiceId));
     }
   }

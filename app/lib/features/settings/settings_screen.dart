@@ -104,7 +104,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           ListTile(
             title: Text(S.settingsVoice, style: TextStyle(fontSize: 18)),
-            trailing: Text(voiceLabel(s.voiceId, ref.watch(voiceProvider).voices, tv: tv),
+            trailing: Text(
+                voiceLabel(s.voiceId, voiceChoices(ref.watch(voiceProvider).voices, ref.watch(contentLangProvider)),
+                    tv: tv),
                 style: const TextStyle(fontSize: 16)),
             onTap: () => context.push('/voice'),
           ),
@@ -165,7 +167,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),
             child: Text(
-              ref.watch(voiceCloningProvider) || ref.watch(voiceApiProvider) != null
+              voiceSyncEnabled(cloning: ref.watch(voiceCloningProvider), voices: ref.watch(voiceProvider).voices)
                   ? S.settingsPrivacyCloning
                   : S.settingsPrivacy,
               style: const TextStyle(color: Night.textDim),

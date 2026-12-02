@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -384,6 +385,33 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pairClose => '完成';
+
+  @override
+  String get pairPhone => '连接另一部手机';
+
+  @override
+  String get pairPhoneSub => '这样你的声音也会在另一部手机上讲故事';
+
+  @override
+  String get pairPhoneHelp => '在另一部手机上打开 Hajánek → 声音 → 从手机接收声音，会显示一个六位数代码。';
+
+  @override
+  String get pairPhoneCode => '另一部手机上的代码';
+
+  @override
+  String get pairPhoneBadCode => '代码不匹配或已过期。请在另一部手机上核对。';
+
+  @override
+  String get receiveVoice => '从手机接收声音';
+
+  @override
+  String get receiveVoiceSub => '爸爸或妈妈在另一部手机上录的声音';
+
+  @override
+  String get receiveInstructions => '在录有声音的手机上打开 Hajánek → 声音 → 连接另一部手机，然后输入代码';
+
+  @override
+  String get pairPhoneDone => '手机已连接。声音会自动下载。';
 
   @override
   String minutes(int n) {
@@ -850,6 +878,33 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get pairClose => '完成';
 
   @override
+  String get pairPhone => '连接另一部手机';
+
+  @override
+  String get pairPhoneSub => '这样你的声音也会在另一部手机上讲故事';
+
+  @override
+  String get pairPhoneHelp => '在另一部手机上打开 Hajánek → 声音 → 从手机接收声音，会显示一个六位数代码。';
+
+  @override
+  String get pairPhoneCode => '另一部手机上的代码';
+
+  @override
+  String get pairPhoneBadCode => '代码不匹配或已过期。请在另一部手机上核对。';
+
+  @override
+  String get receiveVoice => '从手机接收声音';
+
+  @override
+  String get receiveVoiceSub => '爸爸或妈妈在另一部手机上录的声音';
+
+  @override
+  String get receiveInstructions => '在录有声音的手机上打开 Hajánek → 声音 → 连接另一部手机，然后输入代码';
+
+  @override
+  String get pairPhoneDone => '手机已连接。声音会自动下载。';
+
+  @override
   String minutes(int n) {
     return '$n 分钟';
   }
@@ -1312,6 +1367,33 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get pairClose => '完成';
+
+  @override
+  String get pairPhone => '連接另一支手機';
+
+  @override
+  String get pairPhoneSub => '這樣你的聲音也會在另一支手機上講故事';
+
+  @override
+  String get pairPhoneHelp => '在另一支手機上開啟 Hajánek → 聲音 → 從手機接收聲音，會顯示一組六位數代碼。';
+
+  @override
+  String get pairPhoneCode => '另一支手機上的代碼';
+
+  @override
+  String get pairPhoneBadCode => '代碼不符或已過期。請在另一支手機上核對。';
+
+  @override
+  String get receiveVoice => '從手機接收聲音';
+
+  @override
+  String get receiveVoiceSub => '爸爸或媽媽在另一支手機上錄的聲音';
+
+  @override
+  String get receiveInstructions => '在錄有聲音的手機上開啟 Hajánek → 聲音 → 連接另一支手機，然後輸入代碼';
+
+  @override
+  String get pairPhoneDone => '手機已連接。聲音會自動下載。';
 
   @override
   String minutes(int n) {

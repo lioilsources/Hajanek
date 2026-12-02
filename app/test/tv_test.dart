@@ -13,6 +13,8 @@ import 'package:hajanek/features/player/player_controller.dart';
 import 'package:hajanek/features/player/ritual.dart';
 import 'package:hajanek/features/tv/tv_player_screen.dart';
 import 'package:hajanek/features/tv/tv_voice_screen.dart';
+import 'package:hajanek/features/voice/bundled_voice.dart';
+import 'package:hajanek/features/voice/pairing_dialog.dart';
 import 'package:hajanek/features/voice/voice_api.dart';
 import 'package:hajanek/features/voice/voice_controller.dart';
 import 'package:hajanek/features/voice/voice_screen.dart';
@@ -38,8 +40,17 @@ class _PairingApi extends VoiceApi {
     claims.add(code);
   }
 
+  /// After the claim this device is in the household of the voice's phone.
   @override
-  Future<bool> hasDevice() async => false;
+  Future<bool> hasDevice() async => claimed;
+
+  @override
+  Future<List<RemoteVoice>> listVoices() async =>
+      [const RemoteVoice(id: 'd1', name: 'Táta', status: VoiceStatus.pending, owned: false)];
+
+  @override
+  Future<RemoteVoice> getVoice(String id) async =>
+      const RemoteVoice(id: 'd1', name: 'Táta', status: VoiceStatus.pending, owned: false);
 }
 
 class _FixedPlayer extends PlayerController {
@@ -128,7 +139,7 @@ void main() {
     expect(find.text(tales[4].title), findsOneWidget);
     expect(find.byKey(const ValueKey('tv-play')), findsOneWidget);
     expect(focused('tv-'), 'tv-play');
-    expect(find.text(S.voiceSystemTv), findsOneWidget, reason: 'TV voice, not the phone one');
+    expect(find.text(bundledVoice.name), findsOneWidget, reason: 'the built-in voice by default');
   });
 
   testWidgets('TV routes have no recording screen', (tester) async {
@@ -259,6 +270,63 @@ void main() {
     await tester.pumpAndSettle();
     expect(api.claims, ['483920']);
     expect(find.text(S.pairTvDone), findsOneWidget);
+  });
+
+  testWidgets('phone without cloning offers no pairing until it holds a voice', (tester) async {
+    await tester.pumpWidget(app(formFactor: FormFactor.phone, home: const VoiceScreen(), api: _PairingApi(), cloning: false));
+    await tester.pumpAndSettle();
+    expect(find.text(S.voiceRecord), findsNothing);
+    for (final key in ['pair-tv', 'pair-phone', 'receive-voice']) {
+      expect(find.byKey(ValueKey(key)), findsNothing, reason: key);
+    }
+  });
+
+  testWidgets('phone takes a voice from another phone by its code', (tester) async {
+    final api = _PairingApi();
+    await tester.pumpWidget(app(formFactor: FormFactor.phone, home: const VoiceScreen(), api: api));
+    await tester.pumpAndSettle();
+    // No voice from the other phone yet.
+    expect(find.byKey(const ValueKey('voice-d1')), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('receive-voice')));
+    await tester.pumpAndSettle();
+    expect(find.byType(PairingDialog), findsOneWidget);
+    expect(find.text('483 920'), findsOneWidget);
+    expect(find.text(S.receiveInstructions), findsOneWidget);
+
+    api.claimed = true;
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    expect(find.text(S.pairPhoneDone), findsOneWidget);
+    await tester.tap(find.text(S.pairClose));
+    await tester.pumpAndSettle();
+
+    // The other phone's voice is here, without a delete button.
+    expect(find.text('Táta'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const ValueKey('voice-d1')), matching: find.byIcon(Icons.delete_outline)),
+        findsNothing);
+  });
+
+  testWidgets('phone: Propojit další telefon claims the code of the other phone', (tester) async {
+    final api = _PairingApi();
+    await tester.pumpWidget(app(formFactor: FormFactor.phone, home: const VoiceScreen(), api: api));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('pair-phone')));
+    await tester.pumpAndSettle();
+    expect(find.text(S.pairPhoneHelp), findsOneWidget);
+
+    await tester.enterText(find.byKey(const ValueKey('pair-code-field')), '111111');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(S.pairConfirm));
+    await tester.pumpAndSettle();
+    expect(find.text(S.pairPhoneBadCode), findsOneWidget);
+
+    await tester.enterText(find.byKey(const ValueKey('pair-code-field')), '483 920');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(S.pairConfirm));
+    await tester.pumpAndSettle();
+    expect(api.claims, ['483920']);
+    expect(find.text(S.pairPhoneDone), findsOneWidget);
   });
 
   testWidgets('a paired voice has no delete button', (tester) async {

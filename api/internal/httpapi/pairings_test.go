@@ -285,6 +285,34 @@ func TestPairingMovesOnlyTheTV(t *testing.T) {
 	}
 }
 
+// TestPhonePairing: mom's phone shows the code, dad's phone claims it. Mom's
+// phone joins dad's household with the voice it recorded itself: both see
+// both voices, each may delete only its own.
+func TestPhonePairing(t *testing.T) {
+	e := newEnv(t, true)
+	mom, dad := e.register(), e.register()
+	vm, vd := e.readyVoice(mom), e.readyVoice(dad)
+	e.pair(dad, mom)
+	for _, tok := range []string{mom, dad} {
+		rec := e.do("GET", "/v1/voices", tok, "")
+		if rec.Code != 200 || !strings.Contains(rec.Body.String(), vm.ID) || !strings.Contains(rec.Body.String(), vd.ID) {
+			t.Fatalf("household voices: %d %s", rec.Code, rec.Body)
+		}
+	}
+	if rec := e.do("GET", "/v1/voices/"+vd.ID, mom, ""); rec.Code != 200 || !strings.Contains(rec.Body.String(), `"owned":false`) {
+		t.Fatalf("mom reads dad's voice: %d %s", rec.Code, rec.Body)
+	}
+	if rec := e.do("GET", "/v1/voices/"+vm.ID, mom, ""); rec.Code != 200 || !strings.Contains(rec.Body.String(), `"owned":true`) {
+		t.Fatalf("mom reads her voice: %d %s", rec.Code, rec.Body)
+	}
+	if rec := e.do("DELETE", "/v1/voices/"+vd.ID, mom, ""); rec.Code != 404 {
+		t.Fatalf("mom deletes dad's voice: %d", rec.Code)
+	}
+	if rec := e.do("DELETE", "/v1/voices/"+vm.ID, dad, ""); rec.Code != 404 {
+		t.Fatalf("dad deletes mom's voice: %d", rec.Code)
+	}
+}
+
 // TestMigrationKeepsDevices: devices and voices created before 0003 keep
 // working, each device in its own household.
 func TestMigrationKeepsDevices(t *testing.T) {

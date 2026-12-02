@@ -93,7 +93,7 @@ final hajanekDictionary = TelemetryDictionary(
       results: kPlayResults,
       start: {
         'tale': EnumProp({...kTelemetryTales, 'other'}),
-        'voice': const EnumProp({'system', 'parent'}),
+        'voice': const EnumProp({'system', 'parent', 'builtin'}),
         'ritual': const BoolProp(),
         'timer': EnumProp(kTimerTokens),
         'layers': const IntProp(10),
