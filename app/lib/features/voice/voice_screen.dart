@@ -76,7 +76,8 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
     void select(String id) => ref.read(settingsProvider.notifier).update((s) => s.copyWith(voiceId: id));
     final cloned = voices.voices.where((v) => v.id == selected).firstOrNull;
     final cloning = ref.watch(voiceCloningProvider);
-    final choices = voiceChoices(voices.voices, ref.watch(contentLangProvider));
+    final lang = ref.watch(contentLangProvider);
+    final choices = voiceChoices(voices.voices, lang);
     final share = voiceSyncEnabled(cloning: cloning, voices: voices.voices);
 
     return Scaffold(
@@ -147,8 +148,9 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
             ),
           ],
           // Take the voices of another phone: show a code to type in there.
-          // Beta only: docs/PRIVACY.md has no voice section for the store yet.
-          if (cloning)
+          // Also in store builds (docs/PRIVACY.md, "Hlas z jiného telefonu");
+          // nothing is sent until the parent opens the dialog.
+          if (cloning || lang == parentVoiceLang)
             ListTile(
               key: const ValueKey('receive-voice'),
               leading: const Icon(Icons.phonelink),

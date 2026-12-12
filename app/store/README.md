@@ -65,6 +65,12 @@ Zbývá ve webovém rozhraní:
 - Hodnocení obsahu (IARC): bez násilí, strachu, vulgarit, nákupů a interakce
   uživatelů, tedy PEGI 3.
 
+## Poznámky k vydání
+
+[`release-notes.json`](release-notes.json): text k aktuální verzi, `cs`, `sk`
+a `en` (pro ostatní jazyky). Vestavěný hlas je syntetizovaný ze vzorku
+autora, proto „přirozený hlas“, ne „lidský“.
+
 ## Překlady listingů (`listing/<jazyk>.json`)
 
 45 jazyků, jedno JSON na jazyk (`name`, `subtitle`, `keywords` do 100 bajtů,

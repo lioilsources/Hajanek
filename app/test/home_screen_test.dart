@@ -110,12 +110,13 @@ void main() {
     expect(find.text(S.voiceMissingClips), findsOneWidget);
   });
 
-  testWidgets('voice screen without cloning: phone voice only, no recording or pairing', (tester) async {
+  testWidgets('voice screen without cloning: no recording, nothing to share, a voice can be received', (tester) async {
     await tester.pumpWidget(app(czech: true, home: const VoiceScreen(), cloning: false));
     await tester.pumpAndSettle();
     expect(find.text('Hlas telefonu'), findsOneWidget);
     expect(find.text(S.voiceRecord), findsNothing);
     expect(find.byKey(const ValueKey('pair-tv')), findsNothing);
+    expect(find.byKey(const ValueKey('receive-voice')), findsOneWidget);
   });
 
   testWidgets('voice screen without cloning but with a voice: shares it, records nothing', (tester) async {
@@ -126,7 +127,7 @@ void main() {
         voices: const [LocalVoice(id: 'v1', name: 'Táta', status: VoiceStatus.ready)]));
     await tester.pumpAndSettle();
     expect(find.text(S.voiceRecord), findsNothing);
-    expect(find.byKey(const ValueKey('receive-voice')), findsNothing);
+    expect(find.byKey(const ValueKey('receive-voice')), findsOneWidget);
     expect(find.byKey(const ValueKey('pair-tv')), findsOneWidget);
     expect(find.byKey(const ValueKey('pair-phone')), findsOneWidget);
   });

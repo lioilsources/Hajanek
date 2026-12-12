@@ -11,8 +11,12 @@ aktuálnímu znění v konzolích.
 Build bez klíče nic neposílá; dokud žádný takový build neodešel, platí
 dosavadní „Data Not Collected“ / „nesbírá data“.
 
-Hlas rodiče (`VOICE_CLONING`) je ve store buildu vypnutý. Až se zapne,
-přibude nahrávka hlasu (Audio data) podle `docs/IAP_PLAN.md`; to tyto
+**Od 1.1.4** přibývá náhodné číslo zařízení (Device ID): vznikne, když rodič
+propojí telefon nebo televizi kvůli hlasu z jiného telefonu. Doplnit ho
+v obou konzolích před odesláním 1.1.4. (Na televizi šlo propojení už dřív.)
+
+Nahrávání hlasu rodiče (`VOICE_CLONING`) je ve store buildu vypnuté. Až se
+zapne, přibude nahrávka hlasu (Audio data) podle `docs/IAP_PLAN.md`; to tyto
 odpovědi nepokrývají.
 
 ## App Store Connect → App Privacy
@@ -28,6 +32,7 @@ odpovědi nepokrývají.
 | Usage Data → **Product Interaction** | **No** | **No** | **Analytics** |
 | Diagnostics → **Performance Data** | **No** | **No** | **Analytics** |
 | Location → **Coarse Location** | **No** | **No** | **Analytics** |
+| Identifiers → **Device ID** | **Yes** | **No** | **App Functionality** |
 
 Proč:
 
@@ -42,16 +47,19 @@ Proč:
   zemi, uloží jen ji a IP neukládá. Kdyby se země na příjemci vypnula,
   odškrtnout tento řádek a odebrat `NSPrivacyCollectedDataTypeCoarseLocation`
   z manifestu.
+- *Device ID*: číslo, které `hajanek-api` přidělí propojenému zařízení. Drží
+  se na serveru a je k němu vázané, ke které domácnosti zařízení patří, proto
+  opatrně *Linked: Yes*. Není to reklamní ani systémový identifikátor.
 
 Nesbírá se (nechat nezaškrtnuté): Contact Info, Health & Fitness, Financial
 Info, Precise Location, Sensitive Info, Contacts, User Content (nahrávka
 hlasu jen se zapnutým `VOICE_CLONING`, viz výše), Browsing History, Search
-History, Identifiers (žádné User ID ani Device ID: ID relace je náhodné, žije
-jen v paměti a znovu se nepoužije), Purchases, Other Usage Data, Crash Data,
+History, User ID (ID relace statistik je náhodné, žije jen v paměti a znovu
+se nepoužije), Purchases, Other Usage Data, Crash Data,
 Other Diagnostic Data, Other Data.
 
-**Linked to the user: No** u všech typů: žádný účet, žádný identifikátor,
-dvě relace nejde spojit.
+**Linked to the user: No** u všech statistik: žádný účet, žádný identifikátor,
+dvě relace nejde spojit. Číslo zařízení z propojení se do nich neposílá.
 
 **Tracking: No.** Nic se nespojuje s daty jiných firem, nic nejde
 zprostředkovatelům dat, žádná reklama. ATT dotaz není potřeba
@@ -77,11 +85,12 @@ strana je nedostane, takže jde o *collected*, ne *shared*.
 |---|---|---|---|
 | App activity → **App interactions** | **Analytics** | No | **Optional** (vypínač „Anonymní statistiky používání“ v nastavení) |
 | Location → **Approximate location** | **Analytics** | No | **Optional** (týž vypínač); země určená příjemcem z IP, IP se neukládá |
+| Device or other IDs → **Device or other IDs** | **App functionality** | No | **Optional** (jen po propojení kvůli hlasu z jiného telefonu) |
 
 Nesbírá se: přesná poloha, osobní údaje (oslovení dítěte nikdy neopustí
 zařízení), finanční údaje, zdraví, zprávy, fotky a videa, audio (bez
-`VOICE_CLONING`), soubory, kalendář, kontakty, historie prohlížení, ID
-zařízení ani jiná ID, crash logy, diagnostika.
+`VOICE_CLONING`), soubory, kalendář, kontakty, historie prohlížení,
+crash logy, diagnostika.
 
 **Advertising ID: No.**
 

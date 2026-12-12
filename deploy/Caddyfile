@@ -22,8 +22,6 @@ http://hajanek-api.ol1n.com {
 		header_up X-Real-IP {http.request.header.CF-Connecting-IP}
 	}
 
-	log {
-		output stdout
-		format json
-	}
+	# No access log: it would keep client IPs, which docs/PRIVACY.md says are
+	# not stored. hajanek-api logs the same requests without the IP.
 }

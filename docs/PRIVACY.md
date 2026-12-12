@@ -1,6 +1,6 @@
 # Hajánek: zásady ochrany soukromí
 
-Platné od 14. 11. 2026.
+Platné od 12. 12. 2026.
 
 Hajánek je aplikace s pohádkami a zvuky na usínání. Je určená rodičům,
 kteří ji pouštějí dětem. Je zdarma, bez reklam a bez účtu. Posílá anonymní
@@ -36,11 +36,12 @@ zásad: `docs/privacy.html`.
 
 ## Co appka nesbírá
 
-- Žádný účet, jméno, e-mail ani telefonní číslo.
+- Žádný účet, jméno, e-mail ani telefonní číslo (náhodné číslo zařízení
+  vznikne jen při propojení kvůli hlasu rodiče, viz níže).
 - Žádná reklama, analytika třetích stran, sledování ani reklamní
   identifikátory.
 - Nic o dítěti. Dítě appku jen poslouchá.
-- Appka nepoužívá mikrofon.
+- Appka z obchodů nepoužívá mikrofon.
 - Přesnou polohu (jen zemi, viz výše).
 
 ## Co zůstává jen v zařízení
@@ -66,6 +67,36 @@ vyberete hlas telefonu, čte řečový engine, který je součástí telefonu ne
 výrobce zařízení (Apple, Google) a platí pro něj jeho zásady. Podle
 nastavení zařízení může text pohádky zpracovat i online.
 
+## Hlas z jiného telefonu (hlas rodiče)
+
+Tato část platí jen tehdy, když zařízení s jiným telefonem sami propojíte
+(Hlas → Přijmout hlas z telefonu, na televizi Propojit s telefonem). Dokud to
+neuděláte, appka se serverem pro hlasy nemluví.
+
+- **Co vznikne na serveru:** náhodné číslo zařízení (bez vazby na jméno,
+  e-mail nebo účet; klíč k němu je v zabezpečeném úložišti zařízení), čas
+  jeho vytvoření, šestimístný kód pro propojení (platí 10 minut, záznam o něm
+  se drží zhruba den, déle jen do dalšího párování) a to, která zařízení
+  patří k sobě. Appka si pak od serveru vyžádá pohádky v tom hlasu, takže
+  server ví, pro které pohádky se hlas chystá.
+- **Co vidí propojená zařízení:** hlasy toho druhého a jejich jména. Smazat
+  hlas může jen telefon, na kterém vznikl; zmizí pak i z propojených.
+- **K čemu:** jen aby pohádky četl vybraný hlas. Nic z toho se nespojuje se
+  statistikami, neprodává ani nepředává k reklamě.
+- **Kde:** na vlastním serveru vývojáře v EU (Česko). Spojení jde šifrovaně
+  přes síť Cloudflare, která při tom vidí IP adresu. Náš server běžné
+  požadavky zaznamenává bez IP adresy; objevit se může jen v záznamu o chybě
+  spojení.
+- **Jak dlouho:** dokud nepožádáte o smazání. Odinstalování smaže hlas
+  v zařízení, číslo zařízení na serveru zůstane. Napište na
+  business@olin.now a uveďte přibližný čas propojení, podle něj ho najdeme.
+
+**Nahrávání hlasu** ve verzi z obchodů není a appka o mikrofon nežádá. Je jen
+ve zkušební verzi: na server se při něm odešle nahrávka (do 30 s), jméno
+hlasu a text souhlasu, který rodič přečte. Hlas vzniká na vlastním počítači
+vývojáře, ne u cizí služby, a použije se jen ke čtení pohádek. Nahrávku
+i hotový hlas smaže rodič v appce; tím souhlas odvolá.
+
 ## Děti
 
 Hajánek ovládá rodič; dítě jen poslouchá. Appka není zařazená do kategorie
@@ -80,9 +111,6 @@ Dotazy a žádosti podle GDPR posílejte na business@olin.now, přes
 
 ## Změny
 
-Každá nová položka ve statistikách i funkce, která by sbírala jiná data
-(například zkušební funkce s hlasem rodiče), se tu doplní dřív, než se
+Každá nová položka ve statistikách i funkce, která by sbírala jiná data,
+se tu doplní dřív, než se
 v appce objeví, a změní se datum nahoře.
-
-<!-- Oddíl pro hlas rodiče (VOICE_CLONING) je v historii tohoto souboru,
-     commit z PR #5; vrátit ho před zapnutím bety. -->

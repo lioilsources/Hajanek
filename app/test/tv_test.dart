@@ -272,18 +272,18 @@ void main() {
     expect(find.text(S.pairTvDone), findsOneWidget);
   });
 
-  testWidgets('phone without cloning offers no pairing until it holds a voice', (tester) async {
+  testWidgets('phone without cloning shares nothing until it holds a voice', (tester) async {
     await tester.pumpWidget(app(formFactor: FormFactor.phone, home: const VoiceScreen(), api: _PairingApi(), cloning: false));
     await tester.pumpAndSettle();
     expect(find.text(S.voiceRecord), findsNothing);
-    for (final key in ['pair-tv', 'pair-phone', 'receive-voice']) {
+    for (final key in ['pair-tv', 'pair-phone']) {
       expect(find.byKey(ValueKey(key)), findsNothing, reason: key);
     }
   });
 
-  testWidgets('phone takes a voice from another phone by its code', (tester) async {
+  testWidgets('phone (store build) takes a voice from another phone by its code', (tester) async {
     final api = _PairingApi();
-    await tester.pumpWidget(app(formFactor: FormFactor.phone, home: const VoiceScreen(), api: api));
+    await tester.pumpWidget(app(formFactor: FormFactor.phone, home: const VoiceScreen(), api: api, cloning: false));
     await tester.pumpAndSettle();
     // No voice from the other phone yet.
     expect(find.byKey(const ValueKey('voice-d1')), findsNothing);

@@ -29,7 +29,7 @@
 </head>
 <body>
   <h1>Zásady ochrany soukromí</h1>
-  <p class="updated">Platné od 14. 11. 2026</p>
+  <p class="updated">Platné od 12. 12. 2026</p>
 
   <p>
     Hajánek je aplikace s pohádkami a zvuky na usínání. Je určená rodičům,
@@ -101,7 +101,8 @@
 
   <h2>Co appka nesbírá</h2>
   <ul>
-    <li>Žádný účet, jméno, e-mail ani telefonní číslo.</li>
+    <li>Žádný účet, jméno, e-mail ani telefonní číslo (náhodné číslo
+      zařízení vznikne jen při propojení kvůli hlasu rodiče, viz níže).</li>
     <li>Žádnou reklamu, analytiku třetích stran, sledování ani identifikátory
       pro reklamu.</li>
     <li>Nic o dítěti. Dítě appku jen poslouchá.</li>
@@ -135,6 +136,42 @@
     jejich zásady, ne naše.
   </p>
 
+  <h2>Hlas z jiného telefonu (hlas rodiče)</h2>
+  <p>
+    Tato část platí jen tehdy, když zařízení s jiným telefonem sami
+    propojíte (Hlas → Přijmout hlas z telefonu, na televizi Propojit
+    s telefonem). Dokud to neuděláte, appka se serverem pro hlasy nemluví.
+  </p>
+  <ul>
+    <li><strong>Co vznikne na serveru.</strong> Náhodné číslo zařízení (bez
+      vazby na jméno, e-mail nebo účet; klíč k němu je v zabezpečeném
+      úložišti zařízení), čas jeho vytvoření, šestimístný kód pro propojení
+      (platí 10 minut, záznam o něm se drží zhruba den, déle jen do dalšího
+      párování) a to, která zařízení patří k sobě. Appka si pak od serveru
+      vyžádá pohádky v tom hlasu, takže server ví, pro které pohádky se hlas
+      chystá.</li>
+    <li><strong>Co vidí propojená zařízení.</strong> Hlasy toho druhého
+      a jejich jména. Smazat hlas může jen telefon, na kterém vznikl; zmizí
+      pak i z propojených.</li>
+    <li><strong>K čemu.</strong> Jen aby pohádky četl vybraný hlas. Nic z toho
+      se nespojuje se statistikami, neprodává ani nepředává k reklamě.</li>
+    <li><strong>Kde.</strong> Na vlastním serveru vývojáře v EU (Česko).
+      Spojení jde šifrovaně přes síť Cloudflare, která při tom vidí IP adresu.
+      Náš server běžné požadavky zaznamenává bez IP adresy; objevit se může
+      jen v záznamu o chybě spojení.</li>
+    <li><strong>Jak dlouho.</strong> Dokud nepožádáte o smazání. Odinstalování
+      smaže hlas v zařízení, číslo zařízení na serveru zůstane. Napište na
+      <a href="mailto:business@olin.now">business@olin.now</a> a uveďte
+      přibližný čas propojení, podle něj ho najdeme.</li>
+  </ul>
+  <p>
+    <strong>Nahrávání hlasu</strong> ve verzi z obchodů není a appka o mikrofon
+    nežádá. Je jen ve zkušební verzi: na server se při něm odešle nahrávka
+    (do 30 s), jméno hlasu a text souhlasu, který rodič přečte. Hlas vzniká na
+    vlastním počítači vývojáře, ne u cizí služby, a použije se jen ke čtení
+    pohádek. Nahrávku i hotový hlas smaže rodič v appce; tím souhlas odvolá.
+  </p>
+
   <h2>Děti</h2>
   <p>
     Hajánek ovládá rodič; dítě jen poslouchá. Appka není zařazená do
@@ -147,7 +184,9 @@
   <p>
     Statistiky neobsahují nic, podle čeho bychom vás nebo vaše zařízení
     poznali, takže je nemůžeme dohledat, zpřístupnit ani smazat jednotlivě;
-    vypnutím v nastavení se smažou ty, které ještě čekají v zařízení. Máte
+    vypnutím v nastavení se smažou ty, které ještě čekají v zařízení. Číslo
+    zařízení z propojení kvůli hlasu vám na požádání zpřístupníme nebo
+    smažeme, když uvedete přibližný čas propojení. Máte
     právo podat stížnost u Úřadu pro ochranu osobních údajů
     (<a href="https://uoou.gov.cz">uoou.gov.cz</a>). Dotazy pište na
     <a href="mailto:business@olin.now">business@olin.now</a>.
@@ -156,13 +195,12 @@
   <h2>Změny</h2>
   <p>
     Když se zásady změní, změní se datum nahoře. Každá nová položka ve
-    statistikách i nové funkce, které by odesílaly jiná data (například
-    nahrání vlastního hlasu rodiče), budou popsané tady dřív, než se v appce
+    statistikách i nové funkce, které by odesílaly jiná data, budou popsané tady dřív, než se v appce
     objeví.
   </p>
 
   <h1 style="margin-top:64px">Privacy Policy</h1>
-  <p class="updated">Effective November 14, 2026</p>
+  <p class="updated">Effective December 12, 2026</p>
   <p>
     Hajánek is a free bedtime-story and sleep-sounds app for parents to play
     to their children, with no ads and no account. Developer: Oldřich
@@ -211,8 +249,32 @@
       the app.</li>
     <li><strong>Downloads.</strong> Stories and sounds are downloaded from GitHub
       Pages, which sees the device's IP address like any website.</li>
-    <li><strong>Reading voice.</strong> Stories are read by the device's built-in
-      text-to-speech, governed by Apple's or Google's policies.</li>
+    <li><strong>Reading voice.</strong> The free Czech stories are read by a
+      voice bundled in the app; nothing is sent for it. Other stories are read
+      by the device's built-in text-to-speech, governed by Apple's or Google's
+      policies.</li>
+    <li><strong>A voice from another phone.</strong> Only if you pair the
+      device with another phone yourself. Our server then keeps a random
+      device number (not tied to a name, email or account), when it was
+      created, the six-digit pairing code (valid 10 minutes, its record kept
+      about a day or until the next pairing), which devices belong together,
+      and which stories the voice is being prepared for. Paired devices see
+      each other's voices and their names. It is used only to read stories in
+      the chosen voice, never joined with the statistics, sold or used for
+      advertising. The server is the developer's own, in the EU (Czech
+      Republic); the encrypted connection goes through Cloudflare, which sees
+      the IP address. Our server logs ordinary requests without it; it may
+      appear only in a record of a connection error. The device number is kept
+      until you ask us to delete it: write to
+      <a href="mailto:business@olin.now">business@olin.now</a> with the
+      approximate time of pairing. Uninstalling removes the voice from the
+      device.</li>
+    <li><strong>Recording a voice</strong> is not in the store version, which
+      never asks for the microphone. In the test version it sends the
+      recording (up to 30 s), the voice name and the consent text the parent
+      reads aloud. The voice is made on the developer's own computer and used
+      only to read stories; the parent can delete the recording and the voice
+      in the app.</li>
     <li><strong>Children.</strong> The app is operated by the parent; the child
       only listens. It is not in the App Store Kids category or Google Play's
       Families programme. The statistics contain nothing that identifies a
