@@ -307,9 +307,10 @@ utterance_key = hex(sha256(utf8(voice_id + "\x1f" + tone + "\x1f" + text)))
    hlas z telefonu), ukáže kód a polluje; telefon s hlasem (Hlas → Propojit
    další telefon) kód zadá. Telefon s kódem přejde do domácnosti i s hlasy,
    které sám nahrál, takže oba pak vidí hlasy obou (mazat smí jen vlastník).
-   Ze staré domácnosti odchází jen on (spárovaná TV v ní zůstane). Na
-   telefonu je příjem jen se zapnutým `VOICE_CLONING`; propojit TV nebo další
-   telefon jde i bez něj, pokud telefon nějaký hlas má.
+   Ze staré domácnosti odchází jen on (spárovaná TV v ní zůstane). Přijmout
+   hlas i propojit TV nebo další telefon jde i bez `VOICE_CLONING` (store
+   build); sdílet jen když telefon nějaký hlas má, příjem se nabízí jen
+   s českými pohádkami (hlas rodiče se renderuje jen česky).
 7. Smazání: `DELETE /v1/voices/{id}` (jen vlastník) → u nás hned pryč, job
    `voice_delete` smaže hlas i v audio službě; zmizí tím i ze spárovaných TV.
 

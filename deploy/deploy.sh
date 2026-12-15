@@ -45,6 +45,8 @@ if [ ! -f cloudflared/config.yml ]; then
   echo "tunnel hajanek = $ID"
 fi
 docker compose up -d --build
+# The Caddyfile is a bind mount: a changed one is read only by a new container.
+docker compose up -d --no-deps --force-recreate caddy
 docker compose ps
 EOF
 }

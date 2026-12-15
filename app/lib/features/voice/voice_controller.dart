@@ -178,11 +178,14 @@ final initialVoicesProvider = Provider<List<LocalVoice>>((ref) => const []);
 
 /// Parent voice recording (cloning). Off in store builds until cloning has a
 /// commercial engine and its purchase (docs/IAP_PLAN.md);
-/// `--dart-define=VOICE_CLONING=true` turns it on as a free beta, with taking
-/// a voice from another phone. Off, the app talks to hajanek-api only for the
-/// voices it already holds (and shares them with a TV or another phone).
+/// `--dart-define=VOICE_CLONING=true` turns it on as a free beta. Off, the
+/// app talks to hajanek-api only once the parent pairs it with a device that
+/// has a voice, or for the voices it already holds.
 const voiceCloningEnabled = bool.fromEnvironment('VOICE_CLONING');
 final voiceCloningProvider = Provider<bool>((ref) => voiceCloningEnabled);
+
+/// The only language parent voices are rendered in (docs/I18N_PLAN.md).
+const parentVoiceLang = 'cs';
 
 /// Whether this device has voices to share (pairing a TV or another phone)
 /// and the privacy note mentions them: with cloning on, or when it already

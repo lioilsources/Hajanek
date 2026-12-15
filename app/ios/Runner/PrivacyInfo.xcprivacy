@@ -6,7 +6,9 @@
   the anonymous usage statistics in docs/telemetry.md: product interaction,
   performance data and coarse location (the country the developer's
   statistics server derives from the connection), for analytics only, not
-  linked to the user, not used for tracking. Plugins ship their own
+  linked to the user, not used for tracking. Device ID is the random id
+  hajanek-api gives a device that is paired for a parent voice
+  (docs/PRIVACY.md), for app functionality only. Plugins ship their own
   manifests for the APIs they use.
 -->
 <plist version="1.0">
@@ -51,6 +53,18 @@
 			<key>NSPrivacyCollectedDataTypePurposes</key>
 			<array>
 				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeDeviceID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
 			</array>
 		</dict>
 	</array>
