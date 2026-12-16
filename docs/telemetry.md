@@ -110,6 +110,11 @@ Answers: what a new user does after the first launch; do they come back
 | `session_band_first` | bool | the first session of this install in its `session_band` |
 | `days_band_first` | bool | the first session of this install in its `days_band` |
 | `campaign` | campaign | optional; QR campaign of a new install, `^[a-z0-9-]{1,24}$` |
+| `day_first` | bool | the first `app_open` of this device in the local day |
+| `week_first` | bool | the first `app_open` of this device in the local week (from Monday) |
+| `month_first` | bool | the first `app_open` of this device in the local month |
+| `install_week` | int | optional; only with `day_first: true`; the week of the first measured launch (`TelemetryCalendar.week`), absent for installs older than measuring |
+| `day_index` | int | optional; only with `day_first: true`; days since the first measured launch, capped at 400 |
 
 ### `screen_view`
 
