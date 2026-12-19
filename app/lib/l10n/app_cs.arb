@@ -61,6 +61,7 @@
   "settingsPrivacyCloning": "Žádný účet, žádné reklamy, žádná analytika třetích stran. Síť slouží k aktualizaci katalogu, pro tvůj nahraný hlas a k anonymním statistikám používání, pokud jsou zapnuté.",
   "settingsStats": "Anonymní statistiky používání",
   "settingsStatsSub": "Pomáhají zjistit, co v appce funguje. Bez identifikátoru zařízení, nic o dítěti ani o nahrávkách.",
+  "settingsRate": "Ohodnotit appku",
   "voiceTitle": "Hlas",
   "voiceSystem": "Hlas telefonu",
   "voiceSystemSub": "Funguje hned a bez internetu",

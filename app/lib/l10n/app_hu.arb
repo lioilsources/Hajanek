@@ -61,6 +61,7 @@
   "settingsPrivacyCloning": "Nincs fiók, nincs reklám, nincs harmadik féltől származó analitika. A hálózatot a katalógus frissítésére, a felvett hangodhoz és a névtelen használati statisztikához használjuk, ha be van kapcsolva.",
   "settingsStats": "Névtelen használati statisztika",
   "settingsStatsSub": "Segít látni, mi működik az alkalmazásban. Nincs eszközazonosító, semmi a gyerekedről vagy a felvételeidről.",
+  "settingsRate": "Értékeld az alkalmazást",
   "voiceTitle": "Hang",
   "voiceSystem": "A telefon hangja",
   "voiceSystemSub": "Azonnal működik, internet nélkül",

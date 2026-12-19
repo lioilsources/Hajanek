@@ -61,6 +61,7 @@
   "settingsPrivacyCloning": "Sense compte, sense anuncis i sense analítica de tercers. La xarxa s’utilitza per actualitzar el catàleg, per a la teva veu gravada i per a les estadístiques d’ús anònimes, si estan activades.",
   "settingsStats": "Estadístiques d’ús anònimes",
   "settingsStatsSub": "Ajuden a veure què funciona a l’app. Cap identificador del dispositiu, res sobre el teu fill ni sobre les teves gravacions.",
+  "settingsRate": "Valora l’app",
   "voiceTitle": "Veu",
   "voiceSystem": "Veu del telèfon",
   "voiceSystemSub": "Funciona de seguida i sense internet",

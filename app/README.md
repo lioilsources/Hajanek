@@ -130,6 +130,14 @@ assets/
   Dojezd), play/pause/stop.
 - **Bez českého hlasu** v telefonu ukáže Domů (a obrazovka Hlas) návod, jak ho
   doinstalovat.
+- **Žádost o hodnocení** (`lib/core/review.dart`, balíček `ol1n_liveops`):
+  pohádka dočtená do konce je `session_completed`. Hned se jen započítá, protože
+  dítě v tu chvíli usíná. Nativní dialog s hvězdičkami se nabídne, až rodič
+  appku znovu otevře (nejdřív za hodinu, obvykle ráno) a 75 s v ní nic nehraje.
+  Zda se opravdu ukáže, rozhodují pravidla balíčku a obchod. V Nastavení je
+  řádek „Ohodnotit appku“, který otevře stránku v obchodě. Na televizi nic z
+  toho. Do statistik se zatím nic neposílá (`meter` chybí): nové události by
+  chtěly změnu zásad a souhlas vlastníka (`docs/telemetry.md`).
 
 ## Televize (Google TV / Android TV; Apple TV podle ADR-004)
 

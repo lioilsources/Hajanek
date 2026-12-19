@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../../core/form_factor.dart';
@@ -163,6 +164,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 await Telemetry.setEnabled(on);
                 if (mounted) setState(() {});
               },
+            ),
+          // Always the store page, never the native dialog (ol1n_liveops).
+          if (!tv)
+            ListTile(
+              leading: const Icon(Icons.star_outline),
+              title: Text(S.settingsRate, style: TextStyle(fontSize: 18)),
+              onTap: Ol1nLiveOps.review.openStorePage,
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),

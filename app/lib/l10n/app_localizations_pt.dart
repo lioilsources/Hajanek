@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -196,6 +195,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsStatsSub =>
       'Ajudam a saber o que funciona no app. Sem identificador do aparelho, nada sobre a criança nem sobre as gravações.';
+
+  @override
+  String get settingsRate => 'Avaliar o app';
 
   @override
   String get voiceTitle => 'Voz';
@@ -716,6 +718,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Ajudam a saber o que funciona no app. Sem identificador do aparelho, nada sobre a criança nem sobre as gravações.';
 
   @override
+  String get settingsRate => 'Avaliar o app';
+
+  @override
   String get voiceTitle => 'Voz';
 
   @override
@@ -1232,6 +1237,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get settingsStatsSub =>
       'Ajudam a perceber o que funciona na app. Sem identificador do dispositivo, nada sobre o seu filho nem sobre as suas gravações.';
+
+  @override
+  String get settingsRate => 'Avaliar a app';
 
   @override
   String get voiceTitle => 'Voz';
