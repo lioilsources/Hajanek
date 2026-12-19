@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -197,6 +196,9 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get settingsStatsSub =>
       'ช่วยให้รู้ว่าอะไรในแอปใช้ได้ดี ไม่มีรหัสระบุอุปกรณ์ ไม่มีข้อมูลเกี่ยวกับลูกของคุณหรือเสียงที่คุณอัดไว้';
+
+  @override
+  String get settingsRate => 'ให้คะแนนแอป';
 
   @override
   String get voiceTitle => 'เสียงเล่า';

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -197,6 +196,9 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsStatsSub =>
       'Giúp biết điều gì hiệu quả trong ứng dụng. Không có mã định danh thiết bị, không có gì về con bạn hay bản ghi âm của bạn.';
+
+  @override
+  String get settingsRate => 'Đánh giá ứng dụng';
 
   @override
   String get voiceTitle => 'Giọng đọc';

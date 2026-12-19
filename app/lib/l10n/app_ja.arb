@@ -61,6 +61,7 @@
   "settingsPrivacyCloning": "アカウントなし、広告なし、第三者による解析なし。ネットワークはカタログの更新、録音したあなたの声、オンの場合は匿名の利用統計に使います。",
   "settingsStats": "匿名の利用統計",
   "settingsStatsSub": "アプリのどこがうまく働いているかを知るのに役立ちます。端末の識別子は使わず、お子さんや録音についての情報も含みません。",
+  "settingsRate": "アプリを評価",
   "voiceTitle": "声",
   "voiceSystem": "スマホの声",
   "voiceSystemSub": "すぐに使えて、インターネット不要",

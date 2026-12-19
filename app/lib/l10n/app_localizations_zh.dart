@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -192,6 +191,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsStatsSub => '帮助了解应用中哪些功能好用。不含设备标识符，也不涉及你的孩子或你的录音。';
+
+  @override
+  String get settingsRate => '给应用评分';
 
   @override
   String get voiceTitle => '声音';
@@ -685,6 +687,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get settingsStatsSub => '帮助了解应用中哪些功能好用。不含设备标识符，也不涉及你的孩子或你的录音。';
 
   @override
+  String get settingsRate => '给应用评分';
+
+  @override
   String get voiceTitle => '声音';
 
   @override
@@ -1174,6 +1179,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsStatsSub => '幫助了解 App 中哪些功能好用。不含裝置識別碼，也不涉及你的孩子或你的錄音。';
+
+  @override
+  String get settingsRate => '為 App 評分';
 
   @override
   String get voiceTitle => '聲音';

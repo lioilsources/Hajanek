@@ -14,6 +14,7 @@ import 'package:hajanek/app.dart';
 import 'package:hajanek/core/db/database.dart';
 import 'package:hajanek/core/form_factor.dart';
 import 'package:hajanek/core/providers.dart';
+import 'package:hajanek/core/review.dart';
 import 'package:hajanek/core/telemetry.dart';
 import 'package:hajanek/features/catalog/catalog_controller.dart';
 import 'package:hajanek/features/catalog/catalog_repository.dart';
@@ -154,6 +155,8 @@ void main() {
       // The script loads from the bundle; there is no audio in tests.
       final ok = await player.startTale(tale: tale, layers: const [], ritual: false);
       expect(ok, isTrue);
+      // No review prompt while a tale is open.
+      expect(c.read(reviewMomentProvider).busy, isTrue);
       expect(named('tale_play_start').single.props,
           containsPair('tale', tale.id));
       Telemetry.appPaused();
@@ -167,6 +170,7 @@ void main() {
       expect(end['mins'], 12);
       expect(end['voice_done'], isFalse);
       expect(named('activation'), isEmpty);
+      expect(c.read(reviewMomentProvider).busy, isFalse);
     });
   });
 }

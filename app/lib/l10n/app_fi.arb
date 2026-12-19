@@ -61,6 +61,7 @@
   "settingsPrivacyCloning": "Ei tiliä, ei mainoksia, ei kolmansien osapuolten analytiikkaa. Verkkoa käytetään luettelon päivittämiseen, nauhoitettuun ääneesi ja nimettömiin käyttötilastoihin, jos ne ovat päällä.",
   "settingsStats": "Nimettömät käyttötilastot",
   "settingsStatsSub": "Ne auttavat näkemään, mikä sovelluksessa toimii. Ei laitetunnistetta, ei mitään lapsestasi tai nauhoituksistasi.",
+  "settingsRate": "Arvioi sovellus",
   "voiceTitle": "Ääni",
   "voiceSystem": "Puhelimen ääni",
   "voiceSystemSub": "Toimii heti ja ilman internetiä",

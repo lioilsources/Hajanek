@@ -61,6 +61,7 @@
   "settingsPrivacyCloning": "Ingen konto, ingen reklame, ingen analyse fra tredjeparter. Nettet brukes til å oppdatere katalogen, til den innspilte stemmen din og til anonym bruksstatistikk, hvis den er slått på.",
   "settingsStats": "Anonym bruksstatistikk",
   "settingsStatsSub": "Den viser hva som fungerer i appen. Ingen enhets-ID, ingenting om barnet ditt eller opptakene dine.",
+  "settingsRate": "Vurder appen",
   "voiceTitle": "Stemme",
   "voiceSystem": "Telefonens stemme",
   "voiceSystemSub": "Virker med en gang, uten internett",

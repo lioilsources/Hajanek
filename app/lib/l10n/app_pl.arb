@@ -61,6 +61,7 @@
   "settingsPrivacyCloning": "Bez konta, bez reklam, bez analityki firm trzecich. Sieć służy do aktualizacji katalogu, do Twojego nagranego głosu i do anonimowych statystyk użycia, jeśli są włączone.",
   "settingsStats": "Anonimowe statystyki użycia",
   "settingsStatsSub": "Pomagają sprawdzić, co działa w aplikacji. Bez identyfikatora urządzenia, nic o dziecku ani o nagraniach.",
+  "settingsRate": "Oceń aplikację",
   "voiceTitle": "Głos",
   "voiceSystem": "Głos telefonu",
   "voiceSystemSub": "Działa od razu i bez internetu",

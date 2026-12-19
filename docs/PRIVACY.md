@@ -1,6 +1,6 @@
 # Hajánek: zásady ochrany soukromí
 
-Platné od 12. 12. 2026.
+Platné od 19. 12. 2026.
 
 Hajánek je aplikace s pohádkami a zvuky na usínání. Je určená rodičům,
 kteří ji pouštějí dětem. Je zdarma, bez reklam a bez účtu. Posílá anonymní
@@ -48,7 +48,10 @@ zásad: `docs/privacy.html`.
 
 Oblíbené pohádky, vlastní mixy zvuků a nastavení (časovač, hlasitost,
 rituál), a pro statistiky den začátku měření, počítadlo spuštění a použité
-funkce. Nikam se neposílají a smažou se s odinstalováním appky.
+funkce. Kvůli žádosti o hodnocení v obchodě si appka pamatuje, kolik dní se
+používala, kolik pohádek se dočetlo a kdy se naposledy zeptala; okno s
+hvězdičkami ukazuje systém a appka se nedozví, jestli a jak jste hodnotili.
+Nic z toho se nikam neposílá a smaže se to s odinstalováním appky.
 
 ## Stahování nových pohádek
 

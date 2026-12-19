@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../../core/providers.dart';
+import '../../core/review.dart';
 import '../../core/script/script.dart';
 import '../../core/strings.dart';
 import '../../core/telemetry.dart';
@@ -251,6 +252,7 @@ class PlayerController extends Notifier<PlayerState> {
   }
 
   void _startFlow(TelemetryFlow f) {
+    ref.read(reviewMomentProvider).busy = true;
     _flow = f;
     _flowStartedAt = _now();
     _voiceDone = false;
@@ -317,6 +319,7 @@ class PlayerController extends Notifier<PlayerState> {
     _voice = null;
     final wasActive = state.active;
     state = PlayerState(layers: state.layers, balance: state.balance, timer: state.timer);
+    ref.read(reviewMomentProvider).busy = false;
     await script?.stop();
     if (wasActive) await _engine?.stopAll();
     _publish();
@@ -425,6 +428,7 @@ class PlayerController extends Notifier<PlayerState> {
     // The first tale read to its end is the app's first real use.
     _voiceDone = true;
     Telemetry.activation();
+    ref.read(reviewMomentProvider).sessionCompleted();
     final id = _historyId;
     if (id != null) {
       ref.read(databaseProvider).finishHistory(id, now);

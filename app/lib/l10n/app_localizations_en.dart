@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -196,6 +195,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsStatsSub =>
       'They help show what works in the app. No device identifier, nothing about your child or your recordings.';
+
+  @override
+  String get settingsRate => 'Rate the app';
 
   @override
   String get voiceTitle => 'Voice';

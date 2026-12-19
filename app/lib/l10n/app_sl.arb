@@ -61,6 +61,7 @@
   "settingsPrivacyCloning": "Brez računa, brez oglasov, brez analitike tretjih oseb. Omrežje se uporablja za posodobitev kataloga, za tvoj posneti glas in za anonimno statistiko uporabe, če je vklopljena.",
   "settingsStats": "Anonimna statistika uporabe",
   "settingsStatsSub": "Pomaga videti, kaj v aplikaciji deluje. Brez identifikatorja naprave, nič o tvojem otroku ali tvojih posnetkih.",
+  "settingsRate": "Oceni aplikacijo",
   "voiceTitle": "Glas",
   "voiceSystem": "Glas telefona",
   "voiceSystemSub": "Deluje takoj in brez interneta",

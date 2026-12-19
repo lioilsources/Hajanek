@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -14,6 +15,7 @@ import 'app.dart';
 import 'core/db/database.dart';
 import 'core/form_factor.dart';
 import 'core/providers.dart';
+import 'core/review.dart';
 import 'core/strings.dart';
 import 'core/telemetry.dart';
 import 'features/catalog/catalog_controller.dart';
@@ -65,6 +67,18 @@ Future<void> main() async {
     pauseProps: () => {'audio': telemetryAudio},
   ));
 
+  // The store review prompt (ol1n_liveops): its few counters stay on the
+  // device and it sends nothing. On a TV only the counting runs.
+  final liveOpsStore = TelemetryLiveOpsStore(FileTelemetryStore('$supportDir/liveops'));
+  await Ol1nLiveOps.init(LiveOpsConfig(
+    app: kTelemetryApp,
+    appVersion: kAppVersion,
+    appStoreId: kAppStoreId,
+    store: liveOpsStore,
+  ));
+  final reviewMoment = ReviewMoment(store: liveOpsStore);
+  if (formFactor != FormFactor.tv) unawaited(reviewMoment.start());
+
   final assets = (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().toSet();
   final repo = CatalogRepository(
     loadAsset: rootBundle.loadString,
@@ -104,6 +118,7 @@ Future<void> main() async {
               (Object e) => debugPrint('wakelock: $e'),
             )),
       databaseProvider.overrideWithValue(db),
+      reviewMomentProvider.overrideWithValue(reviewMoment),
       initialSettingsProvider.overrideWithValue(settings),
       initialCatalogProvider.overrideWithValue(snapshot),
       catalogRepositoryProvider.overrideWithValue(repo),

@@ -61,6 +61,7 @@
   "settingsPrivacyCloning": "Hesap yok, reklam yok, üçüncü taraf analiz yok. Ağ, kataloğu güncellemek, kaydettiğiniz ses ve açıksa anonim kullanım istatistikleri için kullanılır.",
   "settingsStats": "Anonim kullanım istatistikleri",
   "settingsStatsSub": "Uygulamada neyin işe yaradığını görmeye yardımcı olur. Cihaz kimliği yok, çocuğunuz ya da kayıtlarınız hakkında hiçbir şey yok.",
+  "settingsRate": "Uygulamayı değerlendir",
   "voiceTitle": "Ses",
   "voiceSystem": "Telefonun sesi",
   "voiceSystemSub": "Hemen ve internetsiz çalışır",
