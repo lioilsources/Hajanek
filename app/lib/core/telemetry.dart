@@ -1,6 +1,7 @@
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../features/timer/sleep_timer.dart';
+import 'review.dart' show kCoreAction;
 import 'strings.dart';
 
 /// The app version this build reports; `test/telemetry_test.dart` keeps it
@@ -63,7 +64,18 @@ String telemetryAudio = 'none';
 const kPlayResults = {'stop', 'timer', 'replaced'};
 
 /// The one event dictionary of Hajánek, mirrored in `docs/telemetry.md`.
-final hajanekDictionary = TelemetryDictionary(
+final hajanekDictionary = buildHajanekDictionary();
+
+/// The events `ol1n_liveops` sends for Hajánek (review prompt only; no
+/// paywall, drops or notifications).
+final kLiveOpsEvents = {
+  for (final e in TelemetryDictionary.liveOps(coreActions: {kCoreAction}, moments: {kCoreAction}).entries)
+    if (e.key != 'paywall_view') e.key: e.value,
+};
+
+/// [liveOps] false leaves out the events the package sends, for the check
+/// that every app event has a literal `Telemetry.track` in `lib/`.
+TelemetryDictionary buildHajanekDictionary({bool liveOps = true}) => TelemetryDictionary(
   appVersion: kAppVersion,
   languages: supportedLangs.toSet(),
   screens: kScreenRoutes.values.toSet(),
@@ -110,6 +122,7 @@ final hajanekDictionary = TelemetryDictionary(
       start: {'layers': const IntProp(10)},
       end: {'mins': const IntProp(1440)},
     ),
+    if (liveOps) ...kLiveOpsEvents,
     'timer_set': {
       'timer': EnumProp(kTimerTokens),
       'during': const EnumProp({'tale', 'jukebox', 'none', 'settings'}),

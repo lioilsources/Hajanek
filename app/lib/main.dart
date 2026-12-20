@@ -68,13 +68,16 @@ Future<void> main() async {
   ));
 
   // The store review prompt (ol1n_liveops): its few counters stay on the
-  // device and it sends nothing. On a TV only the counting runs.
+  // device; through `meter` it reports the checkpoint, the prompt and the
+  // store link to the anonymous statistics. On a TV only the counting runs.
   final liveOpsStore = TelemetryLiveOpsStore(FileTelemetryStore('$supportDir/liveops'));
   await Ol1nLiveOps.init(LiveOpsConfig(
     app: kTelemetryApp,
     appVersion: kAppVersion,
     appStoreId: kAppStoreId,
     store: liveOpsStore,
+    // Only the events in docs/telemetry.md (kLiveOpsEvents).
+    meter: Telemetry.track,
   ));
   final reviewMoment = ReviewMoment(store: liveOpsStore);
   if (formFactor != FormFactor.tv) unawaited(reviewMoment.start());

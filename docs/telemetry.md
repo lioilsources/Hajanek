@@ -252,6 +252,33 @@ whether they set it while playing or as a default.
 | `timer` | enum | `off`, `5`, `10`, `20`, `30`, `45`, `60`, `end_of_tale`, `other` |
 | `during` | enum | `tale`, `jukebox` (in the player while playing), `none` (in the player with nothing playing), `settings` (the default in settings) |
 
+### `core_action`
+
+The app's success checkpoint: a tale read to its end (sent by
+`ol1n_liveops`, at the same moment as the voice completes; usually with the
+screen locked). Answers: how many bedtimes end well, the base of the review
+prompt.
+
+| Property | Type | Values |
+|---|---|---|
+| `action` | enum | `session_completed` |
+
+### `review_requested`
+
+The app asked the store for its native rating dialog (`ol1n_liveops`, the
+next time the parent opens the app after a finished tale). The store decides
+whether the dialog really shows; the app never learns whether or how the
+parent rated. Answers: how often the prompt is asked for.
+
+| Property | Type | Values |
+|---|---|---|
+| `moment` | enum | `session_completed` |
+
+### `store_review_link`
+
+“Rate the app” in settings opened the store page. No properties besides the
+common ones. Answers: do parents rate on their own.
+
 ## Reading the data
 
 `store-metrics report hajanek` on the collector host. Tester builds are left
