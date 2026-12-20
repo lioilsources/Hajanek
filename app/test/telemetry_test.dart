@@ -41,7 +41,10 @@ void main() {
   });
 
   test('the code sends only dictionary events, and every one of them', () {
-    expect(telemetryTrackCallProblems(hajanekDictionary), isEmpty);
+    // The review events come from ol1n_liveops through `meter`.
+    expect(telemetryTrackCallProblems(buildHajanekDictionary(liveOps: false)), isEmpty);
+    expect(hajanekDictionary.events.keys, containsAll(kLiveOpsEvents.keys));
+    expect(kLiveOpsEvents.keys, unorderedEquals(['core_action', 'review_requested', 'store_review_link']));
   });
 
   test('no key, no network', () async {

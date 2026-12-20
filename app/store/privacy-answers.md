@@ -38,7 +38,9 @@ Proč:
 
 - *Product Interaction*: spuštění, obrazovky a čas na nich, spuštění a konec
   pohádky nebo jukeboxu, nastavený časovač, první použití funkcí, zobrazené
-  chyby.
+  chyby, dočtená pohádka, žádost o hodnocení a otevření stránky obchodu
+  (`core_action`, `review_requested`, `store_review_link`). Nový typ dat to
+  není, formuláře v obchodech se nemění.
 - *Performance Data*: deklarováno podle společné šablony měření. Hajánek
   dnes časy načítání neposílá; kdo chce deklaraci přesně podle dnešního
   slovníku, odškrtne tento řádek a odebere

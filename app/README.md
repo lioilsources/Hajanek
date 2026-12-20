@@ -136,8 +136,8 @@ assets/
   appku znovu otevře (nejdřív za hodinu, obvykle ráno) a 75 s v ní nic nehraje.
   Zda se opravdu ukáže, rozhodují pravidla balíčku a obchod. V Nastavení je
   řádek „Ohodnotit appku“, který otevře stránku v obchodě. Na televizi nic z
-  toho. Do statistik se zatím nic neposílá (`meter` chybí): nové události by
-  chtěly změnu zásad a souhlas vlastníka (`docs/telemetry.md`).
+  toho. Do anonymních statistik jdou přes `meter` jen `core_action`,
+  `review_requested` a `store_review_link` (`docs/telemetry.md`).
 
 ## Televize (Google TV / Android TV; Apple TV podle ADR-004)
 
