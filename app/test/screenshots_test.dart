@@ -84,6 +84,12 @@ Future<void> _loadFonts() async {
     roboto.addFont(read('Roboto-$w.ttf'));
   }
   await roboto.load();
+  // The bundled Roboto lacks some symbols (↔ in the balance label); a phone
+  // falls back to its system fonts, here a macOS one stands in.
+  final symbols = File('/System/Library/Fonts/Supplemental/Arial Unicode.ttf');
+  if (symbols.existsSync()) {
+    await (FontLoader('Symbols')..addFont(Future.value(ByteData.sublistView(symbols.readAsBytesSync())))).load();
+  }
   await (FontLoader('MaterialIcons')..addFont(read('MaterialIcons-Regular.otf'))).load();
 }
 
@@ -92,6 +98,7 @@ Future<void> _loadFonts() async {
 ThemeData _theme({bool tv = false}) {
   final t = buildNightTheme(tv: tv);
   return t.copyWith(
+    textTheme: t.textTheme.apply(fontFamilyFallback: const ['Symbols']),
     filledButtonTheme: FilledButtonThemeData(
       style: t.filledButtonTheme.style!.copyWith(
         textStyle: const WidgetStatePropertyAll(TextStyle(fontSize: 18, fontFamily: 'Roboto')),
